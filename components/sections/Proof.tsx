@@ -6,7 +6,7 @@ import VoiceWave from "./VoiceWave";
 
 function Block({ eyebrow, title, points, cta, href, children, flip }: { eyebrow: string; title: string; points: string[]; cta: string; href: string; children: React.ReactNode; flip?: boolean }) {
   return (
-    <section className="section py-20 lg:py-24">
+    <section className="section py-14 lg:py-[72px]">
       <div className={`container grid items-center gap-12 lg:grid-cols-[1.05fr_0.95fr] lg:gap-16 ${flip ? "lg:[&>*:first-child]:order-2" : ""}`}>
         <div className="min-w-0">
           <p className="eyebrow reveal">{eyebrow}</p>

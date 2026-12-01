@@ -4,7 +4,7 @@ import { Check } from "@/components/ui/bits";
 
 export default function Team() {
   return (
-    <section id="team" className="section py-20 lg:py-28">
+    <section id="team" className="section py-14 lg:py-20">
       <div className="container">
         <p className="eyebrow reveal">Team</p>
         <SplitH as="h2" className="t-h2 mt-4 max-w-3xl" text={"Different expertise. One engineering vision."} />

@@ -6,7 +6,7 @@ import { SplitH } from "@/components/motion/Split";
 
 export default function Portfolio() {
   return (
-    <section id="work" className="section py-20 lg:py-28">
+    <section id="work" className="section py-14 lg:py-20">
       <div className="container">
         <div className="flex flex-col justify-between gap-8 lg:flex-row lg:items-end">
           <div>
@@ -17,7 +17,7 @@ export default function Portfolio() {
           <Link href="/work" className="btn btn-outline btn-lg reveal self-start lg:self-end">See all work <External /></Link>
         </div>
         <div className="mt-14 grid gap-6 md:grid-cols-2 lg:grid-cols-3 lg:gap-8">
-          {projects.slice(0, 3).map((p) => (<ProjectCard key={p.slug} p={p} />))}
+          {["schoolkit", "intechroot", "am-global"].map((slug) => projects.find((x) => x.slug === slug)!).map((p) => (<ProjectCard key={p.slug} p={p} />))}
         </div>
       </div>
     </section>

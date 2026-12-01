@@ -27,7 +27,7 @@ export default function Header() {
   return (
     <>
       <header className="sticky top-0 z-50 w-full border-b-2 border-line bg-bg/90 backdrop-blur-xl">
-        <div className="container flex h-[72px] items-center justify-between lg:h-[82px]">
+        <div className="container flex h-[68px] items-center justify-between lg:h-[72px]">
           <Logo />
           <nav aria-label="Primary" className="hidden items-center gap-1 lg:flex">
             {nav.map((n) => (<Link key={n.href} href={n.href} className="rounded-full px-4 py-2 text-[15px] font-bold transition-colors duration-150 hover:bg-accent">{n.label}</Link>))}
@@ -45,7 +45,7 @@ export default function Header() {
           </div>
         </div>
       </header>
-      <div id="mobile-menu" aria-hidden={!open} className={`fixed inset-x-0 bottom-0 top-[72px] z-40 bg-bg lg:hidden ${open ? "translate-y-0 transition-transform duration-[400ms]" : "invisible pointer-events-none -translate-y-[110%] [transition:transform_.4s_cubic-bezier(.16,1,.3,1),visibility_0s_.4s]"}`}>
+      <div id="mobile-menu" aria-hidden={!open} className={`fixed inset-x-0 bottom-0 top-[68px] z-40 bg-bg lg:hidden ${open ? "translate-y-0 transition-transform duration-[400ms]" : "invisible pointer-events-none -translate-y-[110%] [transition:transform_.4s_cubic-bezier(.16,1,.3,1),visibility_0s_.4s]"}`}>
         <div className="container flex h-full flex-col justify-between py-8">
           <ul>{nav.map((n, i) => (
             <li key={n.href} className="border-b-2 border-line"><Link href={n.href} onClick={() => setOpen(false)} tabIndex={open ? 0 : -1} className="flex items-baseline gap-4 py-4 text-[40px] font-black uppercase"><span className="script text-2xl text-accent">0{i + 1}</span>{n.label}</Link></li>

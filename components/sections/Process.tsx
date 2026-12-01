@@ -5,7 +5,7 @@ import DarkPanel from "./DarkPanel";
 export default function Process() {
   return (
     <DarkPanel id="process">
-      <div className="container py-20 lg:py-28">
+      <div className="container py-14 lg:py-20">
         <p className="eyebrow reveal text-accent">Process</p>
         <SplitH as="h2" className="t-h2 mt-4 max-w-[19ch]" text="From first conversation to a product that scales." />
         <p className="lead reveal mt-6">Four phases, every engagement.</p>

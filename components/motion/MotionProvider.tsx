@@ -53,8 +53,8 @@ export default function MotionProvider({ children }: { children: React.ReactNode
 
       // 3. cards, rows, paragraphs: batched fade-up (GreedUp rhythm)
       ScrollTrigger.batch(".reveal", {
-        start: "top 88%", end: "max", once: true, interval: 0.08, batchMax: desktop ? 5 : 3,
-        onEnter: (els) => gsap.to(els, { autoAlpha: 1, x: 0, y: 0, scale: 1, duration: 0.72, ease: "power3.out", stagger: 0.08, overwrite: "auto", clearProps: "willChange" }),
+        start: "top 96%", end: "max", once: true, interval: 0.05, batchMax: desktop ? 5 : 3,
+        onEnter: (els) => gsap.to(els, { autoAlpha: 1, duration: 0.45, ease: "power1.out", stagger: 0.05, overwrite: "auto", clearProps: "willChange" }),
       });
 
       // 4. image masking: screenshots wipe open inside their frames

@@ -14,7 +14,7 @@ export default function SchoolKit() {
   const o = outcomes[0];
   return (
     <>
-      <section className="py-16 lg:py-24">
+      <section className="py-12 lg:py-16">
         <div className="container grid grid-cols-1 items-center gap-12 lg:grid-cols-[0.95fr_1.05fr] lg:gap-14">
           <div>
             <p className="eyebrow reveal">Our main <b>product</b></p>
@@ -36,7 +36,7 @@ export default function SchoolKit() {
         </div>
       </section>
 
-      <section className="section py-20 lg:py-24">
+      <section className="section py-14 lg:py-[72px]">
         <div className="container grid gap-12 lg:grid-cols-[1fr_1fr] lg:gap-16">
           <div>
             <p className="eyebrow reveal">The problem</p>
@@ -47,7 +47,7 @@ export default function SchoolKit() {
         </div>
       </section>
 
-      <section className="section py-20 lg:py-24">
+      <section className="section py-14 lg:py-[72px]">
         <div className="container">
           <p className="eyebrow reveal">Product overview</p>
           <SplitH as="h2" className="t-h2 mt-4 max-w-[16ch]" text={"One platform. Every part of your school."} />
@@ -65,7 +65,7 @@ export default function SchoolKit() {
         </div>
       </section>
 
-      <section className="section py-20 lg:py-24">
+      <section className="section py-14 lg:py-[72px]">
         <div className="container">
           <article className="reveal card grid overflow-hidden lg:grid-cols-[1fr_1fr]">
             <div className="p-7 lg:p-9">

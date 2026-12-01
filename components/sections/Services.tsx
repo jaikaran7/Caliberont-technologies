@@ -3,7 +3,7 @@ import { Icon, SectionHead } from "@/components/ui/bits";
 
 export default function Services() {
   return (
-    <section id="services" className="section py-20 lg:py-28">
+    <section id="services" className="section py-14 lg:py-20">
       <div className="container">
         <SectionHead eyebrow="What we do" title="Our services" lead="From mobile apps to enterprise systems, we build software around the way your business actually works." note="built around your business" />
         <div className="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">

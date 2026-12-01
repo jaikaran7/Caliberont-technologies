@@ -4,13 +4,13 @@ import { outcomes, moreCards } from "@/lib/content";
 export default function Outcomes() {
   return (
     <>
-      <section className="border-t-2 border-line py-20 lg:py-24">
+      <section className="border-t-2 border-line py-14 lg:py-[72px]">
         <div className="container text-center">
           <p className="script reveal mx-auto max-w-[22ch] text-[36px] leading-[1.05] sm:text-[48px] lg:max-w-[26ch] lg:text-[60px] lg:leading-[60px]">We build software that keeps running <span className="text-accent">long after launch day.</span></p>
           <p className="eyebrow reveal mt-6 text-muted">— Caliberont</p>
         </div>
       </section>
-      <section id="outcomes" className="section py-20 lg:py-28">
+      <section id="outcomes" className="section py-14 lg:py-20">
         <div className="container">
           <p className="eyebrow reveal">Problems solved</p>
           <SplitH as="h2" className="t-h2 mt-4 max-w-[14ch]" text={"Real problems, real systems."} />

@@ -7,7 +7,7 @@ export const metadata: Metadata = { title: "Contact", description: "Let's build 
 
 export default function Contact() {
   return (
-    <section className="py-16 lg:py-24">
+    <section className="py-12 lg:py-16">
       <div className="container grid gap-12 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
         <div>
           <p className="eyebrow reveal">Let&apos;s talk about <b>ideas</b></p>

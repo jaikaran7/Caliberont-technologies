@@ -27,7 +27,7 @@ body {
   @media (min-width: 640px) { .t-h1 { font-size: 72px; line-height: 72px; } }
   .t-h2 { font-weight: 900; text-transform: uppercase; font-size: 40px; line-height: 44px; }
   @media (min-width: 640px) { .t-h2 { font-size: 48px; line-height: 50px; } }
-  @media (min-width: 1024px) { .t-h1 { font-size: 96px; line-height: 96px; } .t-h2 { font-size: 60px; line-height: 60px; } }
+  @media (min-width: 1024px) { .t-h1 { font-size: 96px; line-height: 96px; } .t-h2 { font-size: 52px; line-height: 54px; } }
   .t-h3 { font-weight: 900; text-transform: uppercase; font-size: 20px; line-height: 28px; }
   .eyebrow { font-weight: 900; font-size: 12px; line-height: 16px; letter-spacing: 0.18em; text-transform: uppercase; }
   .eyebrow b { color: var(--accent); font-weight: 900; }
@@ -93,7 +93,7 @@ body {
 .ch { display: inline-block; will-change: transform; }
 html.motion [data-split] .sw-in, html.motion [data-chars] .ch, html.motion [data-footer-chars] .ch { opacity: 0; }
 html.motion [data-mask] { clip-path: inset(0 100% 0 0 round 18px); }
-html.motion .reveal { opacity: 0; visibility: hidden; transform: translateY(28px) scale(.98); }
+html.motion .reveal { opacity: 0; visibility: hidden; }
 html.motion [data-hero] { opacity: 0; visibility: hidden; transform: translateY(24px); }
 .hs-viewport { overflow-x: auto; scrollbar-width: none; }
 .hs-viewport::-webkit-scrollbar { display: none; }

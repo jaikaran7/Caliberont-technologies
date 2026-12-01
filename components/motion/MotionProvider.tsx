@@ -36,14 +36,14 @@ export default function MotionProvider({ children }: { children: React.ReactNode
       // 1. cinematic hero: wordmark letters rise out of masks, then the supporting copy follows
       if (document.querySelector("[data-chars]")) {
         gsap.timeline({ defaults: { ease: "power3.out" } })
-          .to("[data-hero=kicker]", { autoAlpha: 1, y: 0, duration: 0.5 })
+          .to("[data-hero=kicker]", { autoAlpha: 1, duration: 0.4 })
           .set("[data-hero=title]", { autoAlpha: 1, y: 0 }, 0.1)
           .fromTo("[data-chars] .ch", { yPercent: 118, rotate: 7, transformOrigin: "0% 100%", autoAlpha: 1 }, { yPercent: 0, rotate: 0, duration: 1.15, ease: "expo.out", stagger: 0.06 }, 0.15)
-          .to("[data-hero=sub]", { autoAlpha: 1, y: 0, duration: 0.7 }, 0.85)
-          .to("[data-hero=lead]", { autoAlpha: 1, y: 0, duration: 0.6 }, "-=0.45")
-          .to("[data-hero=stat]", { autoAlpha: 1, y: 0, duration: 0.55, stagger: 0.07 }, "-=0.4")
-          .to("[data-hero=cta]", { autoAlpha: 1, y: 0, duration: 0.5, stagger: 0.08 }, "-=0.35")
-          .to("[data-hero=visual]", { autoAlpha: 1, y: 0, duration: 1.1, ease: "expo.out" }, 0.5);
+          .to("[data-hero=sub]", { autoAlpha: 1, duration: 0.5 }, 0.6)
+          .to("[data-hero=lead]", { autoAlpha: 1, duration: 0.4 }, "-=0.3")
+          .to("[data-hero=stat]", { autoAlpha: 1, duration: 0.4, stagger: 0.05 }, "-=0.3")
+          .to("[data-hero=cta]", { autoAlpha: 1, duration: 0.4, stagger: 0.05 }, "-=0.3")
+          .to("[data-hero=visual]", { autoAlpha: 1, duration: 0.7 }, 0.3);
       }
 
       // 2. scroll-triggered text: headings rise word by word out of their masks

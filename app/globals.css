@@ -94,7 +94,7 @@ body {
 html.motion [data-split] .sw-in, html.motion [data-chars] .ch, html.motion [data-footer-chars] .ch { opacity: 0; }
 html.motion [data-mask] { clip-path: inset(0 100% 0 0 round 18px); }
 html.motion .reveal { opacity: 0; visibility: hidden; }
-html.motion [data-hero] { opacity: 0; visibility: hidden; transform: translateY(24px); }
+html.motion [data-hero] { opacity: 0; visibility: hidden; }
 .hs-viewport { overflow-x: auto; scrollbar-width: none; }
 .hs-viewport::-webkit-scrollbar { display: none; }
 .vw span { background: #f1ece5; opacity: .55; transition: background-color .35s, opacity .35s; }

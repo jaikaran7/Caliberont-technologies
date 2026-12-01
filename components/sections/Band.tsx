@@ -15,7 +15,7 @@ export default function Band() {
               </li>
             ))}
           </ul>
-          <p className="note mt-3 text-center !text-[#f1ece5]/75">software that fits the way your business works.</p>
+          <p className="note mt-8 text-center !text-[#f1ece5]/75">software that fits the way your business works.</p>
         </div>
       </section>
       <StackMarquee />

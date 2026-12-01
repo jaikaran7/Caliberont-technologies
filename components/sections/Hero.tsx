@@ -12,7 +12,7 @@ const frames = [
 export default function Hero() {
   return (
     <section id="top" className="relative overflow-hidden">
-      <div className="container relative grid items-center gap-10 py-12 lg:grid-cols-[0.92fr_1.08fr] lg:gap-8 lg:py-[72px]">
+      <div className="container relative grid items-center gap-10 py-12 lg:grid-cols-[0.92fr_1.08fr] lg:gap-8 lg:py-9">
         <div className="min-w-0">
           <p data-hero="kicker" className="eyebrow !text-[14px] !tracking-[0.2em]">Hello world, <b>we are</b></p>
           <div className="relative mt-5">

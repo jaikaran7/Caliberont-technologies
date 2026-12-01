@@ -8,14 +8,14 @@ export default function Band() {
         <div className="container">
           <ul className="flex flex-wrap items-baseline justify-center gap-x-10 gap-y-3">
             {noList.map(([w, rest], i) => (
-              <li key={w} className="reveal flex items-baseline gap-3">
+              <li key={w} className="flex items-baseline gap-3">
                 <span className="text-[26px] font-black leading-none text-accent">{w}</span>
                 <span className="text-[15px] font-black uppercase tracking-[0.08em]">{rest}</span>
                 {i < noList.length - 1 && <span className="ml-7 hidden text-muted lg:inline" aria-hidden>·</span>}
               </li>
             ))}
           </ul>
-          <p className="note reveal mt-3 text-center !text-[#f1ece5]/75">software that fits the way your business works.</p>
+          <p className="note mt-3 text-center !text-[#f1ece5]/75">software that fits the way your business works.</p>
         </div>
       </section>
       <StackMarquee />

@@ -6,7 +6,7 @@ export default function Outcomes() {
     <>
       <section className="border-t-2 border-line py-20 lg:py-24">
         <div className="container text-center">
-          <p className="script reveal mx-auto max-w-[22ch] text-[36px] leading-[1.05] sm:text-[48px] lg:max-w-[26ch] lg:text-[60px] lg:leading-[60px]">We build software that keeps running long after launch day.</p>
+          <p className="script reveal mx-auto max-w-[22ch] text-[36px] leading-[1.05] sm:text-[48px] lg:max-w-[26ch] lg:text-[60px] lg:leading-[60px]">We build software that keeps running <span className="text-accent">long after launch day.</span></p>
           <p className="eyebrow reveal mt-6 text-muted">— Caliberont</p>
         </div>
       </section>

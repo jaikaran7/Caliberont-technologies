@@ -7,7 +7,7 @@
     "build": "next build",
     "start": "next start -p 3100",
     "lint": "next lint",
-    "test:chat": "tsc lib/chat/chat.test.ts --outDir .chat-test --module commonjs --target es2020 --moduleResolution node --strict --skipLibCheck && node .chat-test/chat.test.js"
+    "test:chat": "tsc lib/chat/chat.test.ts --outDir .chat-test --module commonjs --target es2020 --moduleResolution node --strict --skipLibCheck && node .chat-test/chat/chat.test.js"
   },
   "dependencies": {
     "gsap": "3.12.5",

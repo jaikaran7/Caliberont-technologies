@@ -1,7 +1,6 @@
 import { SplitH } from "@/components/motion/Split";
 import type { Metadata } from "next";
-import { projects } from "@/lib/content";
-import ProjectCard from "@/components/ProjectCard";
+import WorkGrid from "@/components/WorkGrid";
 import CtaBand from "@/components/sections/CtaBand";
 
 export const metadata: Metadata = { title: "Work | Caliberont", description: "ERP, SaaS, business software and automation built by Caliberont Solutions." };
@@ -9,14 +8,16 @@ export const metadata: Metadata = { title: "Work | Caliberont", description: "ER
 export default function Work() {
   return (
     <>
-      <section className="py-16 lg:py-24">
+      <section className="border-b-2 border-line py-16 text-center lg:py-20">
         <div className="container">
           <p className="eyebrow reveal">Selected <b>work</b></p>
-          <SplitH as="h1" className="t-h1 mt-4" text={"Work"} />
-          <p className="lead reveal mt-6">Products and systems we have built, each marked as live, private, or in development.</p>
-          <div className="mt-14 grid gap-6 md:grid-cols-2 lg:grid-cols-3 lg:gap-8">{projects.map((p) => (<ProjectCard key={p.slug} p={p} />))}</div>
-          <p className="note reveal mt-8">admin walkthroughs available on request</p>
+          <SplitH as="h1" className="t-h1 outline-heading mt-4 !text-[72px] !leading-[72px]" text={"Portfolio"} />
+          <p className="lead reveal mx-auto mt-6 max-w-3xl">Products and systems we have built, each marked as live, private, or in development. Filter by type, then open any live project.</p>
+          <p className="note reveal mt-4 !text-[20px] !font-bold">built for real businesses</p>
         </div>
+      </section>
+      <section className="py-12 lg:py-14">
+        <div className="container"><WorkGrid /></div>
       </section>
       <CtaBand />
     </>

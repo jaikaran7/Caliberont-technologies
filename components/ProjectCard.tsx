@@ -1,4 +1,5 @@
 import type { Project } from "@/lib/content";
+import { External } from "@/components/ui/bits";
 
 export function Art({ kind, label }: { kind: "vedha" | "hrms"; label: string }) {
   return (
@@ -14,23 +15,25 @@ export function Art({ kind, label }: { kind: "vedha" | "hrms"; label: string }) 
 }
 
 export default function ProjectCard({ p }: { p: Project }) {
-  const inner = (
-    <>
-      <div className="relative aspect-[1440/780] overflow-hidden border-b-2 border-line bg-sunken">
+  return (
+    <article className="reveal card lift flex h-full flex-col overflow-hidden" data-cat={p.tags.join("|")}>
+      <div className="relative aspect-[16/10] overflow-hidden border-b-2 border-line bg-sunken">
         {p.img ? (
           // eslint-disable-next-line @next/next/no-img-element
-          <img src={p.img} alt={p.alt} width={1440} height={780} loading="lazy" className="absolute max-w-none object-cover object-top" style={p.crop ? { width: "112%", height: "112%", left: "-6%", top: "-11.5%" } : { width: "100%", height: "100%", left: 0, top: 0 }} />
+          <img src={p.img} alt={p.alt} width={1440} height={780} loading="lazy" className="absolute max-w-none object-cover object-top" style={{ width: "100%", height: "100%", left: 0, top: 0 }} />
         ) : <Art kind={p.art!} label={p.status} />}
       </div>
-      <div className="flex flex-1 flex-col gap-3 p-6">
-        <div className="flex flex-wrap items-center justify-between gap-2"><span className="pill">{p.tag}</span><span className="text-[12px] font-bold text-muted">{p.status}</span></div>
-        <h3 className="text-[24px] font-black leading-8">{p.title}</h3>
-        <p className="body-sm">{p.blurb}</p>
+      <div className="flex flex-1 flex-col gap-5 p-6">
+        <div className="flex flex-col gap-1.5">
+          <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1"><span className="chip whitespace-nowrap">{p.tag}</span><span className="text-[12px] font-bold leading-4 text-muted">{p.status}</span></div>
+          <h3 className="text-[24px] font-black leading-8">{p.title}</h3>
+          <p className="body-sm">{p.blurb}</p>
+        </div>
+        <div className="mt-auto flex flex-col gap-5">
+          <div className="flex flex-wrap gap-2">{p.tags.map((t) => (<span key={t} className="chip chip-fill">{t}</span>))}</div>
+          {p.href && <a href={p.href} target="_blank" rel="noopener noreferrer" className="inline-flex w-fit items-center gap-2 text-[14px] font-black uppercase tracking-[0.04em] hover:text-accent" aria-label={`See project: ${p.title} (opens in a new tab)`}>See project <External /></a>}
+        </div>
       </div>
-    </>
+    </article>
   );
-  const cls = "reveal card lift flex flex-col overflow-hidden";
-  return p.href
-    ? <a href={p.href} target="_blank" rel="noopener noreferrer" className={cls} aria-label={`${p.title} (opens in a new tab)`}>{inner}</a>
-    : <article className={cls}>{inner}</article>;
 }

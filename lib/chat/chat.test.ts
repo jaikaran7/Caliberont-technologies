@@ -1,6 +1,7 @@
 /* Run with: npm run test:chat  (plain node + assert, no test framework) */
 import { respond, initialState, rank, type ChatState, type Reply } from "./matcher";
 import { normalize, distance } from "./normalize";
+import { toSpeech, pronounce, chooseVoice } from "../voice/speech";
 import { detectEntities, type EntityId } from "./entities";
 import { intents, byId, STARTERS, WELCOME, IDENTITY, ACTIONS, CONTACT, OUT_OF_SCOPE } from "./knowledge";
 
@@ -269,6 +270,43 @@ check(IDENTITY.placeholder === "Ask Cali anything about Caliberont..." && IDENTI
 check(WELCOME.startsWith("Hey! I'm Cali, your Caliberont assistant."), "welcome message");
 check(OUT_OF_SCOPE[0] === "That's outside my area of expertise. I can help you with Caliberont's software solutions, products and project enquiries.", "approved out-of-scope text");
 check(!/bavi/i.test(JSON.stringify([intents, WELCOME])), "no leftover old assistant name");
+
+/* ---------------- voice: what Cali says aloud and which voice says it ---------------- */
+{
+  let longest = 0, bad = 0;
+  for (const it of intents) {
+    const variants = Array.isArray((it as any).answers) ? (it as any).answers : [(it as any).answer].filter(Boolean);
+    for (const a of variants as string[]) {
+      const sp = toSpeech(a);
+      longest = Math.max(longest, sp.length);
+      if (/https?:|www\.|@|\*|#|\d{6,}|`/.test(sp)) bad++;
+    }
+  }
+  check(bad === 0, "spoken text never contains URLs, emails, long numbers or markdown");
+  check(longest <= 330, `spoken answers stay short (longest ${longest})`);
+}
+check(!/\+91|9522393223|@/.test(toSpeech(`Call ${CONTACT.phone} or email ${CONTACT.email}.`)), "phone and email are not read aloud");
+check(toSpeech("**Bold** text. See https://example.com now.").indexOf("*") < 0 && !/https/.test(toSpeech("See https://example.com now.")), "markdown and links removed");
+check(toSpeech("One. Two. Three. Four.") === "One. Two.", "at most two sentences are spoken");
+check(pronounce("SchoolKit ERP and SaaS, 10+ projects") === "School Kit E R P and Sass, more than 10 projects", "pronunciation hints");
+{
+  const vs = [
+    { name: "Albert", lang: "en-US", localService: true },
+    { name: "Samantha", lang: "en-US", localService: true },
+    { name: "Google UK English Female", lang: "en-GB", localService: false },
+    { name: "Daniel", lang: "en-GB", localService: true },
+    { name: "Veena", lang: "en-IN", localService: true },
+    { name: "Rishi", lang: "en-IN", localService: true },
+    { name: "Amelie", lang: "fr-FR", localService: true },
+  ];
+  const cali = chooseVoice(vs, "cali");
+  check(cali?.name === "Veena", "Cali prefers a local Indian English voice");
+  check(chooseVoice(vs, "cali")?.name === cali?.name, "voice choice is stable");
+  check(chooseVoice(vs, "visitor", cali)?.name === "Rishi", "visitor voice differs from Cali");
+  check(chooseVoice(vs.filter((v) => v.lang !== "en-IN"), "cali")?.name === "Samantha", "falls back to a natural local English voice");
+  check(chooseVoice(vs.filter((v) => v.name === "Albert" || v.lang === "fr-FR"), "cali") === null, "novelty and non-English voices are never used");
+  check(chooseVoice([], "cali") === null, "no voices means browser default");
+}
 
 console.log(`${total} checks, ${fail} failed`);
 if (fail) process.exit(1);

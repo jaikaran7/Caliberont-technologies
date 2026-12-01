@@ -17,21 +17,21 @@ export const services = [
   { icon: "rocket", title: "SaaS & Cloud Solutions", sub: "Products built to grow", body: "Subscription software and cloud platforms for many customers at once, built to stay reliable as usage grows." },
   { icon: "ai", title: "AI & Business Automation", sub: "Less routine, more results", body: "AI assistants, WhatsApp and voice flows, and process automation that take repetitive work off your team's plate." },
 ];
-export type Project = { slug: string; title: string; tag: string; status: string; blurb: string; img?: string; alt?: string; href?: string; art?: "vedha" | "hrms"; crop?: boolean };
+export type Project = { slug: string; title: string; tag: string; status: string; blurb: string; img?: string; alt?: string; href?: string; art?: "vedha" | "hrms"; crop?: boolean; tags: string[] };
 export const projects: Project[] = [
-  { slug: "schoolkit", title: "SchoolKit ERP", tag: "School ERP platform", status: "Live product", img: "/projects/schoolkit-hero.webp", crop: true, alt: "SchoolKit admin dashboard (sample data)", href: "https://www.schoolkiterp.com",
+  { slug: "schoolkit", tags: ["ERP","School management","Multi-branch"], title: "SchoolKit ERP", tag: "School ERP platform", status: "Live product", img: "/projects/schoolkit-hero.webp", crop: true, alt: "SchoolKit admin dashboard (sample data)", href: "https://www.schoolkiterp.com",
     blurb: "Students, attendance, academics, exams, fees, staff, communication, and transport in one multi-branch school system, with dashboards for admins, teachers, and parents." },
-  { slug: "vedhaprem", title: "Vedhaprem Mandi", tag: "Wholesale trading system", status: "Private client system", art: "vedha",
+  { slug: "vedhaprem", tags: ["ERP","Trading","Private system"], title: "Vedhaprem Mandi", tag: "Wholesale trading system", status: "Private client system", art: "vedha",
     blurb: "A wholesale onion trading and floor management system covering lot management, inventory, and daily mandi operations. Private, not publicly hosted." },
-  { slug: "intechroot", title: "InTechRoot", tag: "Careers platform + admin", status: "Live project", img: "/projects/intechroot.webp", alt: "InTechRoot global IT solutions website", href: "https://www.intechroot.com/",
+  { slug: "intechroot", tags: ["Website","Admin system","Careers"], title: "InTechRoot", tag: "Careers platform + admin", status: "Live project", img: "/projects/intechroot.webp", alt: "InTechRoot global IT solutions website", href: "https://www.intechroot.com/",
     blurb: "A global IT solutions website with an admin to manage job postings, applications, and the full hiring workflow from applied to hired." },
-  { slug: "am-global", title: "AM Global Packaging", tag: "E-commerce + admin", status: "Live project", img: "/projects/am-global.webp", alt: "AM Global Packaging handmade paper storefront", href: "https://www.amglobalpackagingsolutions.com/papers/home",
+  { slug: "am-global", tags: ["Website","E-commerce","Admin system"], title: "AM Global Packaging", tag: "E-commerce + admin", status: "Live project", img: "/projects/am-global.webp", alt: "AM Global Packaging handmade paper storefront", href: "https://www.amglobalpackagingsolutions.com/papers/home",
     blurb: "A storefront for handmade cotton and marbled paper, with an admin to manage products, categories, orders, stock, quotations, and customer enquiries." },
-  { slug: "imagine-walls", title: "Imagine Walls", tag: "Interior design studio", status: "Live project", img: "/projects/imagine-walls.webp", alt: "Imagine Walls interior design website", href: "https://www.theimaginewalls.com/",
+  { slug: "imagine-walls", tags: ["Website","Admin system","Interior design"], title: "Imagine Walls", tag: "Interior design studio", status: "Live project", img: "/projects/imagine-walls.webp", alt: "Imagine Walls interior design website", href: "https://www.theimaginewalls.com/",
     blurb: "A portfolio site for a Hyderabad interior design studio, with an admin to manage interior projects, clients, quotations, and invoices." },
-  { slug: "arusu", title: "Arusu Aus Garden Care", tag: "Service business site", status: "Live project", img: "/projects/arusu-garden.webp", alt: "Arusu Aus Garden Care website", href: "https://www.arusuausgardencare.com.au/",
+  { slug: "arusu", tags: ["Website","Admin system","Garden care"], title: "Arusu Aus Garden Care", tag: "Service business site", status: "Live project", img: "/projects/arusu-garden.webp", alt: "Arusu Aus Garden Care website", href: "https://www.arusuausgardencare.com.au/",
     blurb: "A commercial landscaping and garden care website for Geelong and Victoria, with an admin to manage the projects shown on the site." },
-  { slug: "hrms", title: "HRMS Portal", tag: "HR management", status: "In development", art: "hrms",
+  { slug: "hrms", tags: ["ERP","HR management","In development"], title: "HRMS Portal", tag: "HR management", status: "In development", art: "hrms",
     blurb: "A human resource management portal we are building in-house. Still in development and not yet released." },
 ];
 export const process = [

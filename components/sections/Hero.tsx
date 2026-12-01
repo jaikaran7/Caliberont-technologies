@@ -4,8 +4,8 @@ import { Chars } from "@/components/motion/Split";
 import { stats } from "@/lib/content";
 
 const frames = [
-  { src: "/projects/intechroot.webp", cls: "left-[0%] top-[9%] w-[64%] -rotate-[7deg]", alt: "InTechRoot website", depth: 16 },
-  { src: "/projects/schoolkit-hero.webp", cls: "right-[-2%] top-[30%] w-[58%] rotate-[6deg]", alt: "SchoolKit ERP dashboard", crop: true, depth: -12 },
+  { src: "/projects/schoolkit-hero.webp", cls: "left-[0%] top-[9%] w-[64%] -rotate-[7deg]", alt: "SchoolKit ERP dashboard", crop: true, depth: 16 },
+  { src: "/projects/intechroot.webp", cls: "right-[-2%] top-[30%] w-[58%] rotate-[6deg]", alt: "InTechRoot website", depth: -12 },
   { src: "/projects/am-global.webp", cls: "bottom-[3%] left-[13%] w-[62%] -rotate-[3deg]", alt: "AM Global Packaging storefront", depth: 22 },
 ];
 

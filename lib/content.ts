@@ -41,15 +41,15 @@ export const process = [
   { n: "04", title: "Deploy & Scale", body: "We launch, train your people, and keep improving the system as your business grows." },
 ];
 export const team = [
-  { name: "Arukala Badrinath", role: "Founder, Product & Engineering", initials: "AB", linkedin: "",
-    bio: "Leads product direction and client projects at Caliberont, turning day-to-day operations into software that works.",
-    points: ["SchoolKit ERP — school management platform", "Admin systems for e-commerce and hiring", "First point of contact for new projects"] },
-  { name: "Jai Karan", role: "Co-founder, Platform Engineering", initials: "JK", linkedin: "",
-    bio: "Builds the software behind Caliberont's ERP and SaaS products, with a focus on organised data and smooth releases.",
-    points: ["SchoolKit ERP — platform engineering", "Web apps, dashboards, and admin systems", "Launching and maintaining live systems"] },
-  { name: "Vishwam", role: "Co-founder, Systems & Automation", initials: "V", linkedin: "",
-    bio: "Works on order handling, internal tools, and automation, so businesses spend less time on repetitive work.",
-    points: ["E-commerce order flow and inventory", "HRMS portal — in development", "Automation and AI assistants"] },
+  { name: "Arukala Badrinath", role: "Founder, AI & Integrations", initials: "AB", linkedin: "https://www.linkedin.com/in/badrinath-arukala-b1a529227/",
+    bio: "An AI engineer who leads Caliberont's AI work, bringing intelligent features and automation into the products we build.",
+    points: ["AI assistants and automation", "Connecting AI with business systems", "First point of contact for new projects"] },
+  { name: "Jai Karan", role: "Co-founder, Business & Design", initials: "JK", linkedin: "https://www.linkedin.com/in/sama-jaikaran-reddy-ba617a219/",
+    bio: "Understands how a business runs, then shapes the design and front end and recommends clear steps to put it into practice.",
+    points: ["Business flow and process planning", "Creative UI and front-end design", "Practical, end-to-end recommendations"] },
+  { name: "Vishwam", role: "Co-founder, Backend Engineering", initials: "V", linkedin: "https://www.linkedin.com/in/viswam-datlaa/",
+    bio: "A backend developer who takes the front-end and AI work and builds the systems behind it, end to end. Always exploring new ideas.",
+    points: ["Backend systems and databases", "Connecting front end and AI work", "Trying new tools and approaches"] },
 ];
 export const outcomes = [
   { n: "01", big: "10 modules", label: "On one shared school record", tag: "School ERP platform", quote: "Student records, fees, and exams scattered across files, now in one system.", foot: "SchoolKit ERP · Live product" },

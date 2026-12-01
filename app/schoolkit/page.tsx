@@ -6,7 +6,7 @@ import { schoolkitModules, outcomes } from "@/lib/content";
 import { Arrow, Check, External, Mail } from "@/components/ui/bits";
 import CtaBand from "@/components/sections/CtaBand";
 
-export const metadata: Metadata = { title: "SchoolKit ERP | Caliberont", description: "SchoolKit is a school ERP built by Caliberont: students, attendance, exams, fees, staff, communication and transport on one platform." };
+export const metadata: Metadata = { title: "SchoolKit ERP", description: "SchoolKit is a school ERP built by Caliberont: students, attendance, exams, fees, staff, communication and transport on one platform." };
 
 const problems = ["Attendance still taken on paper and re-entered later", "Student records scattered across folders and drives", "Fee tracking spread over spreadsheets and receipt books", "Paper-based examination and marks workflows", "Parent communication that depends on printed circulars", "Multiple branches, each with its own way of working", "No real-time visibility for school leadership"];
 
@@ -15,14 +15,14 @@ export default function SchoolKit() {
   return (
     <>
       <section className="py-16 lg:py-24">
-        <div className="container grid items-center gap-12 lg:grid-cols-[0.95fr_1.05fr] lg:gap-14">
+        <div className="container grid grid-cols-1 items-center gap-12 lg:grid-cols-[0.95fr_1.05fr] lg:gap-14">
           <div>
             <p className="eyebrow reveal">Our main <b>product</b></p>
-            <SplitH as="h1" className="t-h1 outline-heading mt-4 !text-[56px] !leading-[56px] sm:!text-[72px] sm:!leading-[72px] lg:!text-[84px] lg:!leading-[84px]" text={"SchoolKit"} />
+            <SplitH as="h1" className="t-h1 outline-heading mt-4 !text-[44px] !leading-[48px] sm:!text-[72px] sm:!leading-[72px] lg:!text-[84px] lg:!leading-[84px]" text={"SchoolKit"} />
             <p className="script reveal mt-3 text-[40px] leading-none sm:text-[48px]">Everything a school needs, in one place</p>
             <p className="lead reveal mt-6">SchoolKit brings students, academics, attendance, examinations, fees, communication, staff, and everyday school operations together in one modern school ERP.</p>
             <div className="reveal mt-8 flex flex-wrap items-center gap-5">
-              <a href="https://www.schoolkiterp.com" target="_blank" rel="noopener noreferrer" className="btn btn-lg">Visit schoolkiterp.com <External /></a>
+              <a href="https://www.schoolkiterp.com" target="_blank" rel="noopener noreferrer" className="btn btn-lg !px-5 max-sm:!text-[15px]">Visit schoolkiterp.com <External /></a>
               <Link href="/contact" className="btn btn-ghost !text-[16px]"><Mail /> Request a demo <Arrow /></Link>
             </div>
           </div>

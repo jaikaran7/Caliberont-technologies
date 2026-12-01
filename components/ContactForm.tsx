@@ -30,14 +30,14 @@ export default function ContactForm() {
       <div className="grid gap-5 sm:grid-cols-2">
         <label className="block"><span className="eyebrow mb-2 block">Name</span><input name="name" required autoComplete="name" className={field} placeholder="Your name" /></label>
         <label className="block"><span className="eyebrow mb-2 block">Email</span><input name="email" type="email" required autoComplete="email" className={field} placeholder="you@company.com" /></label>
-        <label className="block"><span className="eyebrow mb-2 block">Phone (optional)</span><input name="phone" type="tel" autoComplete="tel" className={field} placeholder="+91" /></label>
+        <label className="block"><span className="eyebrow mb-2 block">Phone (optional)</span><input name="phone" type="tel" autoComplete="tel" className={field} placeholder="+91 98765 43210" /></label>
         <label className="block"><span className="eyebrow mb-2 block">What do you need built?</span><select name="type" defaultValue="" className={field}><option value="">Select…</option>{types.map((t) => <option key={t}>{t}</option>)}</select></label>
       </div>
       <label className="block"><span className="eyebrow mb-2 block">Goals, timeline, links</span><textarea name="message" required rows={5} className={field} placeholder="What should the software do for your business?" /></label>
       <input name="website" tabIndex={-1} autoComplete="off" className="hidden" aria-hidden />
       <div className="flex flex-wrap items-center gap-4">
         <button type="submit" disabled={s === "sending"} className="btn btn-lg btn-accent disabled:opacity-60"><Mail /> {s === "sending" ? "Sending…" : "Send enquiry"}</button>
-        <p id="form-status" role="status" className={`note ${s === "idle" || s === "sending" ? "!hidden" : ""}`}>
+        <p id="form-status" role="status" aria-live="polite" className={`note ${s === "idle" || s === "sending" ? "!hidden" : ""}`}>
           {s === "sent" && "Thanks, we'll be in touch."}{s === "mailto" && "Your email app should open with the message ready to send."}{s === "error" && <span className="text-[#c0392b]">{err}</span>}
         </p>
       </div>

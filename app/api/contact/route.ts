@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 
-const to = "info@schoolkiterp.com";
+const to = "caliberont@gmail.com";
 // must match the options in components/ContactForm.tsx
 const TYPES = ["Mobile app", "ERP or enterprise software", "SaaS or cloud platform", "AI or intelligent automation", "Business process automation", "School ERP (SchoolKit)", "Not sure yet"];
 const esc = (s: string) => s.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]!));

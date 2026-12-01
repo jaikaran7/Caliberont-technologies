@@ -264,7 +264,7 @@ for (const q of ["project", "software", "tell me more", "", "   ", "?!"]) { cons
 // small talk, rude and out-of-scope replies never carry contact buttons
 for (const q of ["hi", "thanks", "bye", "ok", "fuck you", "tell me a joke", "gm", "good night"]) check(respond(q).actions.length === 0, `no contact buttons after "${q}"`);
 // contact details match the verified company information
-check(ACTIONS.call.href === "tel:+919522393223" && ACTIONS.email.href === "mailto:info@schoolkiterp.com" && CONTACT.location === "Raidurg, Hyderabad" && ACTIONS.contact.href === "/contact", "contact details");
+check(ACTIONS.call.href === "tel:+919522393223" && ACTIONS.email.href === "mailto:caliberont@gmail.com" && CONTACT.location === "Raidurg, Hyderabad" && ACTIONS.contact.href === "/contact", "contact details");
 check(IDENTITY.name === "Cali" && IDENTITY.subtitle === "Your Caliberont assistant." && IDENTITY.status === "Project & service assistant", "identity");
 check(IDENTITY.placeholder === "Ask Cali anything about Caliberont..." && IDENTITY.footer === "Built by Caliberont. Designed to help.", "placeholder and footer");
 check(WELCOME.startsWith("Hey! I'm Cali, your Caliberont assistant."), "welcome message");

@@ -1,6 +1,6 @@
 export const company = {
   name: "Caliberont Solutions", location: "Raidurg, Hyderabad",
-  phone: "+91 9522393223", phoneHref: "tel:+919522393223", email: "info@schoolkiterp.com",
+  phone: "+91 9522393223", phoneHref: "tel:+919522393223", email: "caliberont@gmail.com",
 };
 export const nav = [
   { label: "Work", href: "/work" }, { label: "Services", href: "/#services" }, { label: "Process", href: "/#process" },
@@ -41,15 +41,15 @@ export const process = [
   { n: "04", title: "Deploy & Scale", body: "We launch, train your people, and keep improving the system as your business grows." },
 ];
 export const team = [
-  { name: "Arukala Badrinath", role: "Founder, AI & Integrations", initials: "AB", linkedin: "https://www.linkedin.com/in/badrinath-arukala-b1a529227/",
-    bio: "An AI engineer who leads Caliberont's AI work, bringing intelligent features and automation into the products we build.",
-    points: ["AI assistants and automation", "Connecting AI with business systems", "First point of contact for new projects"] },
-  { name: "Jai Karan", role: "Co-founder, Business & Design", initials: "JK", linkedin: "https://www.linkedin.com/in/sama-jaikaran-reddy-ba617a219/",
-    bio: "Understands how a business runs, then shapes the design and front end and recommends clear steps to put it into practice.",
-    points: ["Business flow and process planning", "Creative UI and front-end design", "Practical, end-to-end recommendations"] },
-  { name: "Vishwam", role: "Co-founder, Backend Engineering", initials: "V", linkedin: "https://www.linkedin.com/in/viswam-datlaa/",
-    bio: "A backend developer who takes the front-end and AI work and builds the systems behind it, end to end. Always exploring new ideas.",
-    points: ["Backend systems and databases", "Connecting front end and AI work", "Trying new tools and approaches"] },
+  { name: "Arukala Badrinath", role: "AI Engineering & Systems Integration", initials: "AB", linkedin: "https://www.linkedin.com/in/badrinath-arukala-b1a529227/",
+    bio: "Leads Caliberont's AI engineering and integration initiatives, building intelligent systems that connect software, automation and real-world business operations. Drives technical direction and client engagements.",
+    points: ["AI agents and intelligent automation", "AI integration with enterprise systems", "Technical strategy and client engagements"] },
+  { name: "Jai Karan", role: "Product Strategy & Frontend Engineering", initials: "JK", linkedin: "https://www.linkedin.com/in/sama-jaikaran-reddy-ba617a219/",
+    bio: "Bridges business requirements and technology, translating complex operational workflows into intuitive digital products. Focuses on product strategy, user experience and frontend engineering across Caliberont's software solutions.",
+    points: ["Product strategy and business workflows", "UI/UX and frontend engineering", "Digital product planning and development"] },
+  { name: "Vishwam", role: "Backend Engineering & System Architecture", initials: "V", linkedin: "https://www.linkedin.com/in/viswam-datlaa/",
+    bio: "Builds the systems behind Caliberont's digital products, with a focus on backend architecture, databases and application integrations. Connects frontend experiences and AI capabilities with reliable software infrastructure.",
+    points: ["Backend architecture and database systems", "API development and system integrations", "Software infrastructure and scalability"] },
 ];
 export const outcomes = [
   { n: "01", big: "10 modules", label: "On one shared school record", tag: "School ERP platform", quote: "Student records, fees, and exams scattered across files, now in one system.", foot: "SchoolKit ERP · Live product" },

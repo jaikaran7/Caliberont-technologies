@@ -9,10 +9,14 @@ import ChatWidget from "@/components/chat/ChatWidget";
 const jost = Jost({ subsets: ["latin"], variable: "--font-jost", display: "swap" });
 const script = Caveat({ subsets: ["latin"], variable: "--font-script", display: "swap" });
 
+const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://caliberont.com";
 export const metadata: Metadata = {
-  title: "Caliberont | Software Engineering Company, Hyderabad",
+  metadataBase: new URL(siteUrl),
+  title: { default: "Caliberont | Software Engineering Company, Hyderabad", template: "%s | Caliberont" },
   description: "Caliberont Solutions is a founder-led company building mobile applications, enterprise software, SaaS platforms and intelligent automation. Raidurg, Hyderabad. 10+ projects delivered.",
-  openGraph: { title: "Caliberont Solutions", description: "Engineering better businesses.", type: "website" },
+  openGraph: { title: "Caliberont Solutions", description: "Engineering better businesses.", type: "website", siteName: "Caliberont Solutions", locale: "en_IN" },
+  twitter: { card: "summary", title: "Caliberont Solutions", description: "Engineering better businesses." },
+  icons: { icon: "/icon.svg" },
 };
 export const viewport: Viewport = { themeColor: "#f1ece5", width: "device-width", initialScale: 1 };
 const boot = `try{var d=document.documentElement;if(!matchMedia('(prefers-reduced-motion: reduce)').matches)d.classList.add('motion');if(localStorage.getItem('theme')==='dark')d.classList.add('dark')}catch(e){}`;

@@ -20,8 +20,8 @@ export default function Footer() {
             <ul className="space-y-3">{nav.map((n) => (<li key={n.href}><Link href={n.href} className="text-[16px] font-bold hover:text-accent">{n.label}</Link></li>))}</ul>
           </div>
           <div>
-            <p className="eyebrow mb-5">Founders</p>
-            <ul className="space-y-4">{team.map((m) => (<li key={m.name}><p className="text-[16px] font-bold leading-tight">{m.name}</p><p className="text-[14px] text-muted">{m.role.split(",")[0]}</p></li>))}</ul>
+            <p className="eyebrow mb-5">Team</p>
+            <ul className="space-y-4">{team.map((m) => (<li key={m.name}><p className="text-[16px] font-bold leading-tight">{m.name}</p><p className="text-[14px] text-muted">{m.role}</p></li>))}</ul>
             <p className="eyebrow mb-3 mt-8">Reach us</p>
             <p className="text-[14px] leading-6 text-muted"><a href={company.phoneHref} className="hover:text-accent">{company.phone}</a><br /><a href={`mailto:${company.email}`} className="hover:text-accent">{company.email}</a><br />{company.location}</p>
           </div>

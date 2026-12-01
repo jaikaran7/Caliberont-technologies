@@ -7,8 +7,8 @@ export default function Team() {
     <section id="team" className="section py-20 lg:py-28">
       <div className="container">
         <p className="eyebrow reveal">Team</p>
-        <SplitH as="h2" className="t-h2 mt-4 max-w-3xl" text={"Meet the people behind Caliberont."} />
-        <p className="lead reveal mt-6">You work directly with the founders designing the systems and writing the code.</p>
+        <SplitH as="h2" className="t-h2 mt-4 max-w-3xl" text={"Different expertise. One engineering vision."} />
+        <p className="lead reveal mt-6">Bringing together product strategy, software engineering and intelligent automation to build technology that works in the real world.</p>
         <div className="mt-12 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
           {team.map((m) => (
             <article key={m.name} className="reveal card flex h-full flex-col">

@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 import ContactForm from "@/components/ContactForm";
 import { company } from "@/lib/content";
 
-export const metadata: Metadata = { title: "Contact | Caliberont", description: "Let's build something that moves your business forward. Caliberont Solutions, Raidurg, Hyderabad." };
+export const metadata: Metadata = { title: "Contact", description: "Let's build something that moves your business forward. Caliberont Solutions, Raidurg, Hyderabad." };
 
 export default function Contact() {
   return (

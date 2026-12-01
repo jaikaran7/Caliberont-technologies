@@ -12,8 +12,8 @@ export const CONTACT = {
   company: "Caliberont Solutions",
   phone: "+91 9522393223",
   phoneHref: "tel:+919522393223",
-  email: "info@schoolkiterp.com",
-  emailHref: "mailto:info@schoolkiterp.com",
+  email: "caliberont@gmail.com",
+  emailHref: "mailto:caliberont@gmail.com",
   location: "Raidurg, Hyderabad",
 };
 

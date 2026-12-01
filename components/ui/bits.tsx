@@ -24,7 +24,7 @@ export function Logo({ className = "" }: { className?: string }) {
   return (
     <Link href="/" aria-label="Caliberont Solutions home" className={`inline-flex items-center gap-3 ${className}`}>
       <span className="grid h-[46px] w-[46px] place-items-center rounded-[14px] bg-[#0b0b0b] text-[#f1ece5]"><LogoMark className="h-[24px] w-auto" /></span>
-      <span className="text-[34px] font-semibold leading-none tracking-[-0.01em]">Caliber<span className="text-accent">ont</span></span>
+      <span className="text-[26px] font-semibold leading-none min-[380px]:text-[34px] tracking-[-0.01em]">Caliber<span className="text-accent">ont</span></span>
     </Link>
   );
 }

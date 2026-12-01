@@ -28,8 +28,8 @@ const stages = ["Applied", "Screening", "Evaluation", "Offer", "Hired"];
 export default function Proof() {
   return (
     <>
-      <Block eyebrow="School ERP" title="One platform for every part of a school." cta="See proof" href="/schoolkit"
-        points={["Students, attendance, academics, and examinations on one shared record.", "Fees, receipts, communication, staff, and transport managed from one admin.", "Role-based dashboards for admins, teachers, and parents across multiple branches."]}>
+      <Block eyebrow="School ERP" title="One platform for every part of a school." cta="See SchoolKit" href="/schoolkit"
+        points={["Students, attendance, academics, and examinations on one shared record.", "Fees, receipts, communication, staff, and transport managed from one admin.", "Separate dashboards for admins, teachers, and parents across branches."]}>
         <div className="dot-matrix animate-drift pointer-events-none absolute -right-2 -top-6 h-24 w-40 opacity-40" aria-hidden />
         <div className="device relative">
           <div data-mask className="screen relative aspect-[1440/780]">
@@ -40,7 +40,7 @@ export default function Proof() {
         </div>
         <p className="note mt-4 !text-[18px]">screenshot from schoolkiterp.com</p>
       </Block>
-      <Block flip eyebrow="Web and software" title="Admin systems that actually run the business." cta="See proof" href="/work"
+      <Block flip eyebrow="Business software" title="Admin systems that run the business." cta="See our work" href="/work"
         points={["Hiring workflow for InTechRoot: job postings, applications, and a pipeline from applied to hired.", "Order flow for AM Global: products, categories, orders, stock, quotations, and customer enquiries.", "Interior projects, clients, quotations, and invoices managed behind the Imagine Walls site."]}>
         <div className="dot-matrix animate-drift pointer-events-none absolute -left-4 -top-6 h-24 w-40 opacity-40" aria-hidden />
         <div className="device relative">
@@ -58,8 +58,8 @@ export default function Proof() {
         </div>
         <p className="note mt-4 !text-[18px]">illustrative layout of our admin systems</p>
       </Block>
-      <Block eyebrow="AI and ML" title="Voice agents that answer, not just record." cta="Talk to us" href="/contact"
-        points={["Voice agents that answer, qualify, and route calls.", "WhatsApp flows for enquiries, updates, and follow-ups.", "Every conversation lands as a clean record in your admin."]}>
+      <Block eyebrow="AI and automation" title="Automation that handles the routine." cta="Talk to us" href="/contact"
+        points={["Voice and chat assistants that answer common questions.", "WhatsApp flows for enquiries, updates, and follow-ups.", "Every conversation saved as a clear record in your admin."]}>
         <div className="dot-matrix animate-drift pointer-events-none absolute -right-2 -top-6 h-24 w-40 opacity-40" aria-hidden />
         <div className="device relative"><div data-mask className="screen !bg-[#080808]"><VoiceWave /></div></div>
       </Block>

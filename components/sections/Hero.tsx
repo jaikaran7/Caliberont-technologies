@@ -20,10 +20,10 @@ export default function Hero() {
             <h1 data-hero="title" data-chars aria-label="Caliberont" className="t-h1 outline-heading relative whitespace-nowrap !tracking-[-0.02em] lg:!text-[min(96px,6vw)] lg:!leading-[1.02]"><Chars text="Caliberont" /></h1>
           </div>
           <p data-hero="sub" className="mt-3 flex flex-wrap items-baseline gap-x-4">
-            <span className="script text-[40px] leading-none sm:text-[52px]">A software engineering studio</span>
-            <span className="note !font-bold !text-accent">founder builds since 2025</span>
+            <span className="script text-[40px] leading-none sm:text-[52px]">Engineering better businesses.</span>
+            <span className="note !font-bold !text-accent">founder-led software company</span>
           </p>
-          <p data-hero="lead" className="mt-8 max-w-[34rem] text-[18px] leading-8 text-muted lg:text-[20px] lg:leading-9">A small team of senior builders helping businesses ship websites, web apps, ERP and SaaS products, AI systems, automations, and deployment paths that survive real users.</p>
+          <p data-hero="lead" className="mt-8 max-w-[34rem] text-[18px] leading-8 text-muted lg:text-[20px] lg:leading-9">A founder-led company building mobile applications, enterprise software, SaaS platforms, and intelligent automation systems for growing businesses.</p>
           <ul className="mt-9 grid grid-cols-2 gap-3 sm:grid-cols-4 lg:max-w-[34rem]">
             {stats.map((s) => (
               <li data-hero="stat" key={s.l} className="flex min-h-[108px] flex-col rounded-[18px] border-2 border-line bg-surface p-3.5 shadow-[4px_4px_0_rgba(8,8,8,0.2)]">

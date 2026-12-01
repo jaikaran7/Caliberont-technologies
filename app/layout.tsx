@@ -11,9 +11,9 @@ const jost = Jost({ subsets: ["latin"], variable: "--font-jost", display: "swap"
 const script = Caveat({ subsets: ["latin"], variable: "--font-script", display: "swap" });
 
 export const metadata: Metadata = {
-  title: "Caliberont | Software Engineering Studio, Hyderabad",
-  description: "Caliberont Solutions is a small team of senior builders shipping websites, web apps, ERP, SaaS, AI systems and automation. Raidurg, Hyderabad. 10+ projects delivered.",
-  openGraph: { title: "Caliberont Solutions", description: "A software engineering studio in Hyderabad.", type: "website" },
+  title: "Caliberont | Software Engineering Company, Hyderabad",
+  description: "Caliberont Solutions is a founder-led company building mobile applications, enterprise software, SaaS platforms and intelligent automation. Raidurg, Hyderabad. 10+ projects delivered.",
+  openGraph: { title: "Caliberont Solutions", description: "Engineering better businesses.", type: "website" },
 };
 export const viewport: Viewport = { themeColor: "#f1ece5", width: "device-width", initialScale: 1 };
 const boot = `try{var d=document.documentElement;if(!matchMedia('(prefers-reduced-motion: reduce)').matches)d.classList.add('motion');if(localStorage.getItem('theme')==='dark')d.classList.add('dark')}catch(e){}`;

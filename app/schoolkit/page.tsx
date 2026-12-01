@@ -69,14 +69,14 @@ export default function SchoolKit() {
         <div className="container">
           <article className="reveal card grid overflow-hidden lg:grid-cols-[1fr_1fr]">
             <div className="p-7 lg:p-9">
-              <p className="script text-[20px] leading-5 text-ink/60">New school kickoff</p>
+              <p className="script text-[20px] leading-5 text-ink/60">School ERP</p>
               <p className="outline-heading outline-light mt-3 text-[48px] font-extrabold uppercase leading-[1] sm:text-[64px] lg:text-[88px] lg:leading-[88px]">{o.big}</p>
               <p className="mt-5 text-[13px] font-bold uppercase leading-5 tracking-[0.1em] text-ink/70">{o.label}</p>
             </div>
             <div className="flex flex-col justify-center border-t-2 border-line p-7 lg:border-l-2 lg:border-t-0 lg:p-9">
-              <p className="text-[12px] font-black uppercase leading-4 tracking-[0.18em] text-accent">Onboarding</p>
-              <blockquote className="mt-4 border-l-4 border-accent pl-5"><p className="script text-[30px] leading-[36px] sm:text-[36px] sm:leading-10">“{o.quote}”</p></blockquote>
-              <Link href="/contact" className="btn btn-lg btn-accent mt-8 self-start"><Mail /> Kick off your school</Link>
+              <p className="text-[12px] font-black uppercase leading-4 tracking-[0.18em] text-accent">SchoolKit</p>
+              <blockquote className="mt-4 border-l-4 border-accent pl-5"><p className="script text-[30px] leading-[36px] sm:text-[36px] sm:leading-10">{o.quote}</p></blockquote>
+              <Link href="/contact" className="btn btn-lg btn-accent mt-8 self-start"><Mail /> Book a school demo</Link>
             </div>
           </article>
         </div>

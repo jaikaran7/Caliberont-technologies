@@ -12,7 +12,7 @@ export default function Portfolio() {
           <div>
             <p className="eyebrow reveal">Selected <b>work</b></p>
             <SplitH as="h2" className="t-h2 mt-4" text="Portfolio" />
-            <p className="lead reveal mt-6">Live products we have shipped end to end, each with the website and the admin system that runs behind it.</p>
+            <p className="lead reveal mt-6">Our main products and client systems, each marked as live, private, or in development.</p>
           </div>
           <Link href="/work" className="btn btn-outline btn-lg reveal self-start lg:self-end">See all work <External /></Link>
         </div>

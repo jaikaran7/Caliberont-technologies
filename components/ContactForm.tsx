@@ -4,7 +4,7 @@ import { company } from "@/lib/content";
 import { Mail } from "@/components/ui/bits";
 
 type S = "idle" | "sending" | "sent" | "mailto" | "error";
-const types = ["Premium website", "Web app or software", "School ERP (SchoolKit)", "E-commerce + admin", "AI / voice / WhatsApp automation", "Automation & deployment", "Not sure yet"];
+const types = ["Mobile app", "ERP or enterprise software", "SaaS or cloud platform", "AI or intelligent automation", "Business process automation", "School ERP (SchoolKit)", "Not sure yet"];
 
 export default function ContactForm() {
   const [s, setS] = useState<S>("idle");
@@ -31,9 +31,9 @@ export default function ContactForm() {
         <label className="block"><span className="eyebrow mb-2 block">Name</span><input name="name" required autoComplete="name" className={field} placeholder="Your name" /></label>
         <label className="block"><span className="eyebrow mb-2 block">Email</span><input name="email" type="email" required autoComplete="email" className={field} placeholder="you@company.com" /></label>
         <label className="block"><span className="eyebrow mb-2 block">Phone (optional)</span><input name="phone" type="tel" autoComplete="tel" className={field} placeholder="+91" /></label>
-        <label className="block"><span className="eyebrow mb-2 block">What do you want to ship?</span><select name="type" defaultValue="" className={field}><option value="">Select…</option>{types.map((t) => <option key={t}>{t}</option>)}</select></label>
+        <label className="block"><span className="eyebrow mb-2 block">What do you need built?</span><select name="type" defaultValue="" className={field}><option value="">Select…</option>{types.map((t) => <option key={t}>{t}</option>)}</select></label>
       </div>
-      <label className="block"><span className="eyebrow mb-2 block">Outcome, constraints, links</span><textarea name="message" required rows={5} className={field} placeholder="What should the software do for your business?" /></label>
+      <label className="block"><span className="eyebrow mb-2 block">Goals, timeline, links</span><textarea name="message" required rows={5} className={field} placeholder="What should the software do for your business?" /></label>
       <input name="website" tabIndex={-1} autoComplete="off" className="hidden" aria-hidden />
       <div className="flex flex-wrap items-center gap-4">
         <button type="submit" disabled={s === "sending"} className="btn btn-lg btn-accent disabled:opacity-60"><Mail /> {s === "sending" ? "Sending…" : "Send enquiry"}</button>

@@ -7,8 +7,8 @@ export default function Team() {
     <section id="team" className="section py-20 lg:py-28">
       <div className="container">
         <p className="eyebrow reveal">Team</p>
-        <SplitH as="h2" className="t-h2 mt-4 max-w-[16ch]" text={"A small team, one delivery rhythm."} />
-        <p className="lead reveal mt-6">You work directly with the people designing the system and writing the code.</p>
+        <SplitH as="h2" className="t-h2 mt-4 max-w-[16ch]" text={"Meet the people behind Caliberont."} />
+        <p className="lead reveal mt-6">You work directly with the founders designing the systems and writing the code.</p>
         <div className="mt-12 grid gap-6 lg:grid-cols-3 lg:gap-8">
           {team.map((m) => (
             <article key={m.name} className="reveal card flex flex-col p-6 lg:p-7">
@@ -18,7 +18,7 @@ export default function Team() {
               <p className="body-sm">{m.role}</p>
               <p className="body-sm mt-7">{m.bio}</p>
               <ul className="mt-5 space-y-2.5">{m.points.map((p) => (<li key={p} className="flex gap-3 text-[14px] leading-6 text-muted"><Check /><span>{p}</span></li>))}</ul>
-              <a href="#" aria-label={`${m.name} on LinkedIn`} className="mt-6 inline-flex items-center gap-2 text-[12px] font-black uppercase tracking-[0.04em] hover:text-accent">LinkedIn <External /></a>
+              {m.linkedin && <a href={m.linkedin} target="_blank" rel="noopener noreferrer" aria-label={`${m.name} on LinkedIn`} className="mt-6 inline-flex items-center gap-2 text-[12px] font-black uppercase tracking-[0.04em] hover:text-accent">LinkedIn <External /></a>}
             </article>
           ))}
         </div>

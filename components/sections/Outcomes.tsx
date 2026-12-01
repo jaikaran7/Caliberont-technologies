@@ -6,16 +6,16 @@ export default function Outcomes() {
     <>
       <section className="border-t-2 border-line py-20 lg:py-24">
         <div className="container text-center">
-          <p className="script reveal mx-auto max-w-[22ch] text-[36px] leading-[1.05] sm:text-[48px] lg:max-w-[26ch] lg:text-[60px] lg:leading-[60px]">We measure our work by what&apos;s running in production, not what&apos;s in a deck.</p>
-          <p className="eyebrow reveal mt-6 text-muted">— The studio</p>
+          <p className="script reveal mx-auto max-w-[22ch] text-[36px] leading-[1.05] sm:text-[48px] lg:max-w-[26ch] lg:text-[60px] lg:leading-[60px]">We build software that keeps running long after launch day.</p>
+          <p className="eyebrow reveal mt-6 text-muted">— Caliberont</p>
         </div>
       </section>
       <section id="outcomes" className="section py-20 lg:py-28">
         <div className="container">
-          <p className="eyebrow reveal">Outcomes</p>
-          <SplitH as="h2" className="t-h2 mt-4 max-w-[14ch]" text={"Numbers, not testimonials."} />
-          <p className="lead reveal mt-6">The number on each story is the one that matters to the people running the system. Client names are shown only where they are public.</p>
-          <p className="note reveal mt-4">what changed after we shipped</p>
+          <p className="eyebrow reveal">Problems solved</p>
+          <SplitH as="h2" className="t-h2 mt-4 max-w-[14ch]" text={"Real problems, real systems."} />
+          <p className="lead reveal mt-6">Each story starts with a business problem and the system we built for it. Client names are shown only where they are public.</p>
+          <p className="note reveal mt-4">what we built to fix it</p>
           <div className="mt-12 grid gap-6">
             {outcomes.map((o) => (
               <article key={o.n} className="reveal card grid overflow-hidden lg:grid-cols-[1fr_1fr]">
@@ -26,7 +26,7 @@ export default function Outcomes() {
                 </div>
                 <div className="flex flex-col justify-center border-t-2 border-line p-7 lg:border-l-2 lg:border-t-0 lg:p-9">
                   <p className="text-[12px] font-black uppercase leading-4 tracking-[0.18em] text-accent">{o.tag}</p>
-                  <blockquote className="mt-4 border-l-4 border-accent pl-5"><p className="script text-[30px] leading-[36px] sm:text-[36px] sm:leading-10">“{o.quote}”</p></blockquote>
+                  <blockquote className="mt-4 border-l-4 border-accent pl-5"><p className="script text-[30px] leading-[36px] sm:text-[36px] sm:leading-10">{o.quote}</p></blockquote>
                   <p className="mt-5 text-[14px] font-black uppercase leading-5 tracking-[0.1em]"><span className="font-normal">↳</span> {o.foot}</p>
                 </div>
               </article>

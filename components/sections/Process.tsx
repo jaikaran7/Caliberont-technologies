@@ -7,7 +7,7 @@ export default function Process() {
     <DarkPanel id="process">
       <div className="container py-20 lg:py-28">
         <p className="eyebrow reveal text-accent">Process</p>
-        <SplitH as="h2" className="t-h2 mt-4 max-w-[19ch]" text="Small team. Senior craft. A bias toward shipping." />
+        <SplitH as="h2" className="t-h2 mt-4 max-w-[19ch]" text="From first conversation to a product that scales." />
         <p className="lead reveal mt-6">Four phases, every engagement.</p>
         <div className="mt-12 grid gap-4">
           {process.map((s) => (

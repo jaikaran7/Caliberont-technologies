@@ -1,0 +1,400 @@
+{
+  "$meta": {
+    "note": "CURRENT tokens (v2, GreedUp-parity build). 'observed' = measured on greedup.com at 1280px. Where older keys below disagree (vermilion accent, Archivo/Instrument Sans, 1280 container), this block wins.",
+    "measured": "2026-12-01"
+  },
+  "color": {
+    "light": {
+      "bg": "#EFEDE8",
+      "bgSunken": "#E6E3DC",
+      "surface": "#F8F7F3",
+      "ink": "#16171A",
+      "inkMuted": "#4A4C52",
+      "line": "#16171A",
+      "lineSoft": "rgba(22,23,26,0.14)",
+      "dot": "rgba(22,23,26,0.14)"
+    },
+    "dark": {
+      "bg": "#16171A",
+      "bgDeep": "#0E0F11",
+      "surface": "#1F2125",
+      "ink": "#EFEDE8",
+      "inkMuted": "#A4A5A8",
+      "line": "rgba(239,237,232,0.16)"
+    },
+    "accent": {
+      "base": "#E4572E",
+      "onAccent": "#16171A",
+      "rule": "Single accent. Used for: eyebrow highlight, one word per headline, status dots, focus ring, active nav, hard-shadow on primary CTA in the footer. Max ~5% of any viewport. No gradients. Swappable via --accent only."
+    },
+    "observed_reference": {
+      "greedup": {
+        "bg": "hsl(38 29% 92%)=#F1ECE5",
+        "ink": "hsl(0 0% 3%)=#080808",
+        "card": "hsl(39 38% 97%)",
+        "accent": "hsl(229 100% 72%)",
+        "radius": "1.25rem",
+        "dotGrid": "radial-gradient(circle at 1px 1px, ink/.14 1px, transparent 0) 34px 34px"
+      },
+      "onething": {
+        "bg": "#0a0a0a",
+        "bgDeep": "#050505",
+        "line": "#ffffff14",
+        "accent": "#f97316",
+        "muted": "#fff9",
+        "dim": "#787878"
+      }
+    }
+  },
+  "font": {
+    "display": {
+      "family": "Archivo",
+      "source": "Google Fonts variable (wght 100-900, wdth 62-125)",
+      "weight": 800,
+      "width": 112,
+      "transform": "uppercase"
+    },
+    "body": {
+      "family": "Instrument Sans",
+      "weight": [
+        400,
+        500,
+        600
+      ]
+    },
+    "mono": {
+      "family": "JetBrains Mono",
+      "weight": [
+        400,
+        500
+      ],
+      "use": "eyebrows, annotations, numerals, tags, code-ish UI"
+    },
+    "observed_reference": {
+      "greedup": "Jost 400-900 body+display (h1 900 uppercase) + Caveat handwritten annotations",
+      "onething": "Manrope 700 display (ls -0.045em) + Inter body, ui-monospace labels"
+    }
+  },
+  "type": {
+    "scale_desktop_1440": {
+      "hero": {
+        "size": "clamp(56px, 8.2vw, 124px)",
+        "lh": 0.92,
+        "ls": "-0.035em",
+        "wght": 800
+      },
+      "h2": {
+        "size": "clamp(40px, 5vw, 72px)",
+        "lh": 0.95,
+        "ls": "-0.03em",
+        "wght": 800
+      },
+      "h3": {
+        "size": "22px",
+        "lh": 1.2,
+        "ls": "-0.01em",
+        "wght": 700,
+        "transform": "uppercase"
+      },
+      "lead": {
+        "size": "clamp(18px, 1.5vw, 22px)",
+        "lh": 1.5,
+        "wght": 400,
+        "color": "inkMuted",
+        "maxCh": 56
+      },
+      "body": {
+        "size": "16px",
+        "lh": 1.6
+      },
+      "eyebrow": {
+        "size": "12px",
+        "lh": 1,
+        "ls": "0.18em",
+        "wght": 500,
+        "family": "mono",
+        "transform": "uppercase"
+      },
+      "note": {
+        "size": "14px",
+        "lh": 1.4,
+        "family": "mono",
+        "prefix": "\u21b3 "
+      },
+      "btn": {
+        "size": "14px",
+        "ls": "0.04em",
+        "wght": 700,
+        "transform": "uppercase"
+      }
+    },
+    "observed_greedup": {
+      "h1": "96px/96px 900 uppercase",
+      "h2": "60px/60px 900 uppercase",
+      "h3": "20px/28px 900 uppercase",
+      "body": "16/24 Jost",
+      "btn": "14px 900 ls .04em uppercase",
+      "mobileH1": "60px"
+    },
+    "observed_onething": {
+      "h1": "82px/88.6px 700 ls -3.69px (-0.045em)",
+      "h2": "61.9px/66.9px ls -2.48px",
+      "h3": "21px 600 ls -0.84px"
+    }
+  },
+  "layout": {
+    "container": {
+      "max": 1280,
+      "padX": {
+        "mobile": 16,
+        "desktop": 32
+      },
+      "observed": "greedup .container 1280 max, 32px pad desktop, 16px mobile"
+    },
+    "headerHeight": {
+      "mobile": 64,
+      "desktop": 82
+    },
+    "sectionPadY": {
+      "mobile": 72,
+      "desktop": 128,
+      "observed": "greedup ~96-112px vertical"
+    },
+    "grid": {
+      "hero": "0.92fr 1.08fr, gap 48",
+      "cards4": "repeat(4,1fr) gap 24",
+      "cards3": "repeat(3,1fr) gap 24"
+    },
+    "breakpoints": {
+      "sm": 640,
+      "md": 768,
+      "lg": 1024,
+      "xl": 1280,
+      "2xl": 1536
+    },
+    "space": [
+      4,
+      8,
+      12,
+      16,
+      24,
+      32,
+      48,
+      64,
+      96,
+      128
+    ]
+  },
+  "border": {
+    "width": 2,
+    "radius": {
+      "card": 20,
+      "pill": 9999,
+      "chip": 8,
+      "media": 12
+    }
+  },
+  "shadow": {
+    "hard": "6px 6px 0 rgba(22,23,26,0.20)",
+    "hardLg": "11px 11px 0 rgba(22,23,26,0.18)",
+    "hardAccent": "6px 6px 0 var(--accent)",
+    "hoverShift": "translate(-2px,-2px) + shadow grows 6px->9px (adapted); press: translate(3px,3px) + shadow 3px",
+    "observed": "greedup btn 5px 5px 0 rgba(8,8,8,.22); card 11px 11px 0 foreground/.18",
+    "forbidden": [
+      "blur shadows",
+      "glow",
+      "backdrop-filter on cards"
+    ]
+  },
+  "motion": {
+    "ease": {
+      "outExpo": "cubic-bezier(0.16, 1, 0.3, 1)",
+      "outQuint": "cubic-bezier(0.22, 1, 0.36, 1)",
+      "ui": "cubic-bezier(0.4, 0, 0.2, 1)",
+      "gsapDefault": "power3.out"
+    },
+    "duration": {
+      "micro": 0.15,
+      "reveal": 0.72,
+      "heroItem": 0.5,
+      "heroTitle": 0.72,
+      "mask": 0.9,
+      "marquee": 40,
+      "drift": 14
+    },
+    "stagger": {
+      "batch": 0.08,
+      "heroGap": "-=0.2 overlap"
+    },
+    "scrollTrigger": {
+      "start": "top 88%",
+      "once": true,
+      "batchInterval": 0.08,
+      "batchMax": {
+        "desktop": 5,
+        "mobile": 3
+      }
+    },
+    "smoothScroll": {
+      "greedup": "none observed (native)",
+      "onething": "Lenis lerp 0.1, smoothWheel true",
+      "caliberont": "Lenis lerp 0.1 desktop only; disabled on touch and prefers-reduced-motion"
+    }
+  },
+  "zIndex": {
+    "bg": 0,
+    "content": 1,
+    "header": 50,
+    "floating": 40,
+    "modal": 60
+  },
+  "bgPattern": {
+    "dotGrid": {
+      "size": 34,
+      "dot": 1,
+      "alpha": 0.14,
+      "applyTo": "body (light mode only)"
+    },
+    "dotMatrix": {
+      "size": 22,
+      "dot": 1.4,
+      "alpha": 0.8,
+      "use": "small decorative patches 64-128px, animate-drift 14s"
+    },
+    "grain": "optional 3% noise on dark sections only"
+  },
+  "current": {
+    "color": {
+      "light": {
+        "bg": "#F1ECE5",
+        "surface": "#FAF8F4",
+        "sunken": "#E6E0D6",
+        "ink": "#080808",
+        "muted": "#444850",
+        "line": "#0A0A0A",
+        "accent": "#708AFF"
+      },
+      "dark": {
+        "bg": "#121212",
+        "surface": "#1B1B1B",
+        "ink": "#F1ECE5",
+        "muted": "#B4B0A8"
+      },
+      "onDarkSection": {
+        "bg": "#080808",
+        "card": "#141414",
+        "ink": "#F1ECE5",
+        "muted": "rgba(241,236,229,.75)",
+        "line": "rgba(241,236,229,.22)"
+      },
+      "rule": "One accent. No gradients, glows or glass."
+    },
+    "font": {
+      "body": "Jost 400-900 (next/font)",
+      "script": "Caveat 500-700 for annotations, subtitles, quotes, step numbers",
+      "display": "Jost 900 uppercase"
+    },
+    "type": {
+      "h1_hero": "96px/96 900 uppercase (lg), 72 (sm), 52 (mobile); hero wordmark min(96px,6vw) nowrap",
+      "h2": "60px/60 900 uppercase (lg), 48 (sm), 40 (mobile)",
+      "h3": "20/28 900 uppercase",
+      "lead": "18/32 #444850 max 672px",
+      "body": "16/24 400",
+      "bodySm": "14/24 #444850",
+      "hero_paragraph": "20/36 (lg)",
+      "eyebrow": "12/16 900 ls .18em uppercase",
+      "statLabel": "10/15 900 ls .08em accent",
+      "cardTitle": "24/32 900 normal-case",
+      "pill": "12/16 900 ls .06em uppercase",
+      "script_subtitle": "24px 700 Caveat",
+      "quote_section": "Caveat 60/60 700",
+      "outcomeNumeral": "88px 800 accent, thin outline (GreedUp uses 112/900; owner wants lighter)",
+      "outcomeLabel": "13/20 700 ls .1em uppercase",
+      "stackLabel": "11/16.5 900 ls .06em uppercase",
+      "processNumber": "Caveat 48 700 accent"
+    },
+    "layout": {
+      "container": {
+        "max": 1400,
+        "padX": {
+          "mobile": 16,
+          "md": 24,
+          "lg": 32
+        }
+      },
+      "header": {
+        "mobile": 72,
+        "desktop": 82
+      },
+      "sectionPadY": {
+        "mobile": 80,
+        "desktop": 112
+      }
+    },
+    "border": {
+      "width": 2,
+      "radius": {
+        "card": 20,
+        "pill": 9999,
+        "icon": 16,
+        "device": 28
+      }
+    },
+    "shadow": {
+      "card": "5px 5px 0 rgba(8,8,8,.22)",
+      "hover": "9px 9px 0 rgba(8,8,8,.22)",
+      "accentBtn": "6px 6px 0 var(--accent)"
+    },
+    "motion": {
+      "easeOut": "expo.out",
+      "easeUI": "power3.out",
+      "heroLetters": {
+        "duration": 1.15,
+        "stagger": 0.06
+      },
+      "splitWords": {
+        "duration": 0.95,
+        "stagger": 0.05
+      },
+      "batch": {
+        "duration": 0.72,
+        "stagger": 0.08,
+        "start": "top 88%",
+        "end": "max",
+        "once": true
+      },
+      "mask": {
+        "duration": 1.1
+      },
+      "parallax": "\u00b15% scrub",
+      "marquee": {
+        "duration": 40,
+        "velocityBoostMax": 4
+      },
+      "darkPanel": {
+        "radius": 80,
+        "scaleIn": 0.94,
+        "scaleOut": 0.95
+      },
+      "footerLetters": {
+        "duration": 1.3,
+        "stagger": 0.07
+      },
+      "forbidden": [
+        "smooth-scroll library",
+        "CSS scroll-behavior:smooth",
+        "wheel interception",
+        "pinned horizontal showcase",
+        "sticky service story",
+        "glow",
+        "gradients",
+        "3D/WebGL",
+        "autoplay video"
+      ]
+    },
+    "logo": {
+      "source": "owner PNG traced to vector (lib/logo.ts), two slanted shapes forming a C",
+      "wordmark": "Caliber (ink) + ont (accent), Jost 600 34px"
+    }
+  }
+}

@@ -10,3 +10,4 @@ next-env.d.ts
 # third-party reference + local test screenshots
 references/screenshots/
 .agents/skills/caliberont-frontend/references/screenshots/
+.chat-test

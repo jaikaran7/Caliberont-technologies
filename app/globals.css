@@ -104,3 +104,9 @@ html.motion [data-hero] { opacity: 0; visibility: hidden; transform: translateY(
   html.motion [data-split] .sw-in, html.motion [data-chars] .ch, html.motion [data-footer-chars] .ch { opacity: 1 !important; transform: none !important; }
   html.motion [data-mask] { clip-path: none !important; }
 }
+
+/* Caliberont Desk chat (components/chat/ChatWidget.tsx) */
+@keyframes desk-in { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+.desk-in { animation: desk-in .35s cubic-bezier(.16,1,.3,1) both; }
+@keyframes desk-dot { 0%,80%,100% { transform: translateY(0); opacity: .35; } 40% { transform: translateY(-4px); opacity: 1; } }
+.desk-dot { display: inline-block; width: 8px; height: 8px; border-radius: 9999px; background: var(--ink); animation: desk-dot 1s ease-in-out infinite; }

@@ -1,5 +1,6 @@
+import Link from "next/link";
 import type { Project } from "@/lib/content";
-import { External } from "@/components/ui/bits";
+import { Arrow, External } from "@/components/ui/bits";
 
 export function Art({ kind, label }: { kind: "vedha" | "hrms"; label: string }) {
   return (
@@ -16,7 +17,7 @@ export function Art({ kind, label }: { kind: "vedha" | "hrms"; label: string }) 
 
 export default function ProjectCard({ p }: { p: Project }) {
   return (
-    <article className="reveal card lift flex h-full flex-col overflow-hidden" data-cat={p.tags.join("|")}>
+    <article className="reveal card lift relative flex h-full flex-col overflow-hidden" data-cat={p.tags.join("|")}>
       <div className="relative aspect-[16/10] overflow-hidden border-b-2 border-line bg-sunken">
         {p.img ? (
           // eslint-disable-next-line @next/next/no-img-element
@@ -26,12 +27,13 @@ export default function ProjectCard({ p }: { p: Project }) {
       <div className="flex flex-1 flex-col gap-5 p-6">
         <div className="flex flex-col gap-1.5">
           <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1"><span className="chip whitespace-nowrap">{p.tag}</span><span className="text-[12px] font-bold leading-4 text-muted">{p.status}</span></div>
-          <h3 className="text-[24px] font-black leading-8">{p.title}</h3>
+          <h3 className="text-[24px] font-black leading-8"><Link href={`/work/${p.slug}`} className="after:absolute after:inset-0 after:content-[''] hover:text-accent">{p.title}</Link></h3>
           <p className="body-sm">{p.blurb}</p>
         </div>
         <div className="mt-auto flex flex-col gap-5">
           <div className="flex flex-wrap gap-2">{p.tags.map((t) => (<span key={t} className="chip chip-fill">{t}</span>))}</div>
-          {p.href && <a href={p.href} target="_blank" rel="noopener noreferrer" className="inline-flex w-fit items-center gap-2 text-[14px] font-black uppercase tracking-[0.04em] hover:text-accent" aria-label={`See project: ${p.title} (opens in a new tab)`}>See project <External /></a>}
+          <span className="inline-flex w-fit items-center gap-2 text-[14px] font-black uppercase tracking-[0.04em]">View case study <Arrow /></span>
+          {p.href && <a href={p.href} target="_blank" rel="noopener noreferrer" className="relative z-10 inline-flex w-fit items-center gap-2 text-[14px] font-black uppercase tracking-[0.04em] hover:text-accent" aria-label={`See project: ${p.title} (opens in a new tab)`}>See project <External /></a>}
         </div>
       </div>
     </article>

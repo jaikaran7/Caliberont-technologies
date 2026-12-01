@@ -10,7 +10,7 @@
 html.dark { --bg: #121212; --bg-sunken: #0c0c0c; --surface: #1b1b1b; --ink: #f1ece5; --ink-muted: #b4b0a8; --line: #f1ece5; --shadow: 5px 5px 0 rgba(0,0,0,0.6); --shadow-card: 7px 7px 0 rgba(0,0,0,0.6); }
 .on-dark { --bg: #080808; --bg-sunken: #050505; --surface: #141414; --ink: #f1ece5; --ink-muted: rgba(241,236,229,0.75); --line: rgba(241,236,229,0.22); --shadow: 5px 5px 0 rgba(0,0,0,0.6); --shadow-card: 7px 7px 0 rgba(0,0,0,0.6); background: var(--bg); color: var(--ink); }
 
-html { scroll-padding-top: 88px; } /* NOTE: never set scroll-behavior:smooth here, it breaks ScrollTrigger refresh/pinning */
+html { scroll-padding-top: 88px; overflow-x: clip; max-width: 100%; } /* NOTE: never set scroll-behavior:smooth here, it breaks ScrollTrigger refresh/pinning */
 body {
   background-color: var(--bg); color: var(--ink);
   background-image: radial-gradient(circle at 1px 1px, color-mix(in srgb, var(--ink) 14%, transparent) 1px, transparent 0);

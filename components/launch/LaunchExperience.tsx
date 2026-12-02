@@ -27,7 +27,9 @@ function parts(ms: number) {
   return { d: Math.floor(s / 86400), h: Math.floor((s % 86400) / 3600), m: Math.floor((s % 3600) / 60), s: s % 60 };
 }
 
-export default function LaunchExperience({ target }: { target: string }) {
+type Props = { opensAt: number; serverNow: number; pinOpen: boolean; rehearsal: boolean };
+
+export default function LaunchExperience({ opensAt, serverNow, pinOpen: pinOpenInitial, rehearsal }: Props) {
   const [phase, setPhase] = useState<Phase>("locked");
   const [now, setNow] = useState<number | null>(null);
   const [pin, setPin] = useState("");
@@ -40,14 +42,21 @@ export default function LaunchExperience({ target }: { target: string }) {
   const timers = useRef<number[]>([]);
   const busy = useRef(false);
   const reduced = useRef(false);
-  const targetMs = new Date(target).getTime();
+  // Display clock anchored to SERVER time and advanced by the monotonic clock, so changing the
+  // device clock cannot move the countdown. (The server enforces the real gate regardless.)
+  const anchor = useRef<{ s: number; p: number } | null>(null);
+  const [pinOpen, setPinOpen] = useState(pinOpenInitial);
+  const [attempts, setAttempts] = useState<number | null>(null);
+  const autoOpened = useRef(false);
 
   useEffect(() => {
     sound.current = new LaunchSound();
     reduced.current = matchMedia("(prefers-reduced-motion: reduce)").matches;
     try { if (localStorage.getItem("cb_launch_muted") === "1") { setMuted(true); sound.current.setMuted(true); } } catch {}
-    setNow(Date.now());
-    const t = setInterval(() => setNow(Date.now()), 1000);
+    anchor.current = { s: serverNow, p: performance.now() };
+    const tick = () => setNow(anchor.current!.s + (performance.now() - anchor.current!.p));
+    tick();
+    const t = setInterval(tick, 1000);
     const tm = timers.current;
     return () => { clearInterval(t); tm.forEach(clearTimeout); };
   }, []);
@@ -57,7 +66,11 @@ export default function LaunchExperience({ target }: { target: string }) {
     try { localStorage.setItem("cb_launch_muted", m ? "1" : "0"); } catch {}
   };
 
-  const openPin = () => { sound.current?.unlock(); setPhase("pin"); setError(""); setTimeout(() => input.current?.focus(), 60); };
+  const openPin = () => {
+    sound.current?.unlock(); setPhase("pin"); setError(""); setTimeout(() => input.current?.focus(), 60);
+    // attempts used are stored server-side, so a refresh or another tab shows the same number
+    fetch("/api/launch/status", { cache: "no-store" }).then((r) => r.json()).then((j) => { if (typeof j.attemptsRemaining === "number") setAttempts(j.attemptsRemaining); }).catch(() => {});
+  };
   const closePin = () => { if (busy.current) return; setPhase("locked"); setPin(""); setError(""); };
 
   const goSite = useCallback((reveal: boolean) => {
@@ -99,7 +112,8 @@ export default function LaunchExperience({ target }: { target: string }) {
     busy.current = false;
     s.denied(); setPhase("pin"); setPin(""); setShake((n) => n + 1);
     if (status === 429) { const m = Math.max(1, Math.ceil((result.retryAfter ?? 900) / 60)); setError(`Too many attempts. Try again in ${m} minute${m > 1 ? "s" : ""}.`); }
-    else if (status === 401) setError(result.remaining === 0 ? "Incorrect PIN. No attempts left for now." : "Incorrect PIN.");
+    else if (status === 403 && result.error === "not_yet") { setPinOpen(false); setPhase("locked"); setPin(""); return; }
+    else if (status === 401) { if (typeof result.remaining === "number") setAttempts(result.remaining); setError(result.remaining === 0 ? "Incorrect PIN. No attempts left for now." : "Incorrect PIN."); }
     else if (status === 503 || status === 0) setError("Launch service unavailable. The website remains locked.");
     else setError("Enter the six-digit PIN.");
     setTimeout(() => input.current?.focus(), 60);
@@ -152,9 +166,26 @@ export default function LaunchExperience({ target }: { target: string }) {
     return () => cancelAnimationFrame(raf);
   }, [phase]);
 
-  const left = now == null ? null : targetMs - now;
+  const left = now == null ? null : opensAt - now;
   const ready = left != null && left <= 0;
   const c = parts(left ?? 0);
+
+  // At zero: ask the SERVER whether the PIN window is open (it decides, not this clock), then
+  // swap to the PIN interface without a refresh. Nothing is launched automatically.
+  useEffect(() => {
+    if (!ready || pinOpen) return;
+    let stop = false;
+    const poll = async () => {
+      try { const j = await (await fetch("/api/launch/status", { cache: "no-store" })).json(); if (!stop && j.pinOpen) { setPinOpen(true); return; } } catch {}
+      if (!stop) setTimeout(poll, 2000);
+    };
+    poll();
+    return () => { stop = true; };
+  }, [ready, pinOpen]);
+  useEffect(() => {
+    if (pinOpen && ready && !rehearsal && phase === "locked" && !autoOpened.current) { autoOpened.current = true; openPin(); }
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [pinOpen, ready, phase]);
   const seq = SEQ.includes(phase);
   const chars = (t: string, base = 0) => t.split("").map((ch, i) => <span key={i} className="lx-ch" style={{ animationDelay: `${base + i * 45}ms` }}>{ch === " " ? " " : ch}</span>);
 
@@ -194,10 +225,11 @@ export default function LaunchExperience({ target }: { target: string }) {
                 ))}
               </div>
             )}
-            <p className="note mt-6 !text-[22px]">{ready ? "Awaiting authorisation." : "4 December 2026, midnight IST"}</p>
+            <p className="note mt-6 !text-[22px]">{ready ? (pinOpen ? "Awaiting authorisation." : "Preparing…") : "4 December 2026, midnight IST"}</p>
+            {rehearsal && <p className="eyebrow mt-3 !text-[10px] text-muted">Rehearsal environment · unrestricted</p>}
           </div>
 
-          <button onClick={openPin} className="lx-rise chip-btn mt-[clamp(24px,5vh,56px)] !h-10 !bg-transparent !px-6 !text-[#f1ece5] !shadow-none !border-[#f1ece5]/40 hover:!border-accent hover:!bg-accent hover:!text-[#080808]" style={{ animationDelay: "1100ms" }}>Initiate Launch</button>
+          {pinOpen && <button onClick={openPin} className="lx-rise chip-btn mt-[clamp(24px,5vh,56px)] !h-10 !bg-transparent !px-6 !text-[#f1ece5] !shadow-none !border-[#f1ece5]/40 hover:!border-accent hover:!bg-accent hover:!text-[#080808]" style={{ animationDelay: "1100ms" }}>Initiate Launch</button>}
         </main>
       )}
 
@@ -219,7 +251,7 @@ export default function LaunchExperience({ target }: { target: string }) {
               {phase === "verifying" && <span className="lx-sweep absolute -inset-x-2 top-0 h-full w-8 bg-gradient-to-r from-transparent via-accent/50 to-transparent" aria-hidden />}
               <input ref={input} value={pin} onChange={(e) => onPin(e.target.value)} disabled={phase === "verifying"} inputMode="numeric" pattern="[0-9]*" autoComplete="one-time-code" maxLength={6} aria-label="Six digit launch PIN" className="absolute inset-0 h-full w-full cursor-text opacity-0" />
             </div>
-            <p className="body-sm mt-6 min-h-[24px]" aria-live="polite" style={{ color: error ? "#ff8a80" : undefined }}>{phase === "verifying" ? "Verifying credentials…" : error || "Enter the six-digit PIN."}</p>
+            <p className="body-sm mt-6 min-h-[24px]" aria-live="polite" style={{ color: error ? "#ff8a80" : undefined }}>{phase === "verifying" ? "Verifying credentials…" : error || (attempts != null ? `Enter the six-digit PIN. ${attempts} attempt${attempts === 1 ? "" : "s"} remaining.` : "Enter the six-digit PIN.")}</p>
           </div>
         </div>
       )}

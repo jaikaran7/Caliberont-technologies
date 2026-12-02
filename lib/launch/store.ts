@@ -5,10 +5,12 @@
 const url = () => process.env.UPSTASH_REDIS_REST_URL || process.env.KV_REST_API_URL || "";
 const token = () => process.env.UPSTASH_REDIS_REST_TOKEN || process.env.KV_REST_API_TOKEN || "";
 
-/** Production and preview never share state, even if they share one database. */
-export const namespace = () => process.env.VERCEL_ENV || process.env.NODE_ENV || "development";
+import { environment } from "./config";
+/** Every key is namespaced per environment, so production, preview, development and local never share state. */
+export const namespace = () => environment();
 export const launchKey = () => `caliberont:launch:${namespace()}`;
-export const isProduction = () => namespace() === "production";
+export const rlKey = (name: string) => `caliberont:rl:${namespace()}:${name}`;
+export { isProduction } from "./config";
 
 type Cmd = (string | number)[];
 
@@ -64,5 +66,6 @@ export async function hit(key: string, windowSec: number): Promise<number> {
 }
 /** Gives back a slot taken by hit() on the SAME key; never leaves a TTL-less key behind. */
 export async function release(key: string, windowSec: number) { await transaction([["DECR", key], ["EXPIRE", key, windowSec, "NX"]]); }
+export async function peek(key: string) { return command(["GET", key]); }
 export async function ttl(key: string): Promise<number> { return Number(await command(["TTL", key])); }
 export async function del(key: string) { await command(["DEL", key]); }

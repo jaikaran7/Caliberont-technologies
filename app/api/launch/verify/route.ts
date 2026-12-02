@@ -1,18 +1,20 @@
 import { NextResponse } from "next/server";
-import { claimLaunch, hit, release, ttl } from "@/lib/launch/store";
+import { claimLaunch, hit, release, rlKey, ttl } from "@/lib/launch/store";
+import { GLOBAL_MAX, GLOBAL_WINDOW, IP_MAX, IP_WINDOW, clientIp, launchWindowOpen } from "@/lib/launch/config";
 import { pinMatches, validPinFormat } from "@/lib/launch/pin";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
 const H = { "Cache-Control": "private, no-store, max-age=0" };
-const IP_MAX = 5, IP_WINDOW = 15 * 60;       // 5 attempts / 15 min per IP
-const GLOBAL_MAX = 60, GLOBAL_WINDOW = 3600; // 60 FAILED guesses / hour across everyone (distributed brute force).
-// Only failures count, so other people spamming wrong guesses cannot cheaply starve a legitimate attempt.
-const globalKey = () => `caliberont:rl:global-fail:${Math.floor(Date.now() / (GLOBAL_WINDOW * 1000))}`; // per-window key: reserve and release always hit the same one
+const globalKey = () => rlKey(`global-fail:${Math.floor(Date.now() / (GLOBAL_WINDOW * 1000))}`); // per-window key: reserve and release always hit the same one
 const j = (body: object, status = 200, extra: Record<string, string> = {}) => NextResponse.json(body, { status, headers: { ...H, ...extra } });
 
 export async function POST(req: Request) {
+  // Official launch time, enforced with SERVER time, before anything is parsed, counted or stored.
+  // An early request never touches the attempt budget.
+  if (!launchWindowOpen()) return j({ ok: false, error: "not_yet" }, 403);
+
   const expected = process.env.LAUNCH_PIN || "";
   if (!/^\d{6}$/.test(expected)) return j({ ok: false, error: "unavailable" }, 503); // misconfigured => stay locked
 
@@ -20,9 +22,8 @@ export async function POST(req: Request) {
   try { pin = (await req.json())?.pin; } catch { return j({ ok: false, error: "bad_request" }, 400); }
   if (!validPinFormat(pin)) return j({ ok: false, error: "invalid" }, 400);
 
-  const ip = (req.headers.get("x-vercel-forwarded-for") || req.headers.get("x-real-ip") || req.headers.get("x-forwarded-for") || "").split(",")[0].trim() || "unknown";
   const GLOBAL_KEY = globalKey();
-  const ipKey = `caliberont:rl:ip:${ip}`;
+  const ipKey = rlKey(`ip:${clientIp(req)}`);
   try {
     // Reserve a slot on both counters atomically BEFORE checking the PIN, so parallel guesses
     // cannot slip past either limit. A correct PIN gives its global slot back, so only failures count.
@@ -34,6 +35,7 @@ export async function POST(req: Request) {
     }
     if (!pinMatches(pin, expected)) return j({ ok: false, error: "incorrect", remaining: Math.max(0, IP_MAX - mine) }, 401);
     await release(GLOBAL_KEY, GLOBAL_WINDOW).catch(() => {});
+    if (!launchWindowOpen()) return j({ ok: false, error: "not_yet" }, 403); // re-check right before the write
     const { first, record } = await claimLaunch(); // SET NX: exactly one winner
     return j({ ok: true, first, launchedAt: record.launchedAt });
   } catch {

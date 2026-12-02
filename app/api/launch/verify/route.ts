@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { claimLaunch, hit, ttl } from "@/lib/launch/store";
+import { claimLaunch, hit, peek, ttl } from "@/lib/launch/store";
 import { pinMatches, validPinFormat } from "@/lib/launch/pin";
 
 export const runtime = "nodejs";
@@ -7,7 +7,9 @@ export const dynamic = "force-dynamic";
 
 const H = { "Cache-Control": "private, no-store, max-age=0" };
 const IP_MAX = 5, IP_WINDOW = 15 * 60;       // 5 attempts / 15 min per IP
-const GLOBAL_MAX = 40, GLOBAL_WINDOW = 3600;  // 40 attempts / hour across everyone (distributed brute force)
+const GLOBAL_MAX = 300, GLOBAL_WINDOW = 3600; // 300 FAILED guesses / hour across everyone (distributed brute force).
+// Only failures count, so other people spamming wrong guesses cannot cheaply starve a legitimate attempt.
+const GLOBAL_KEY = "caliberont:rl:global-fail";
 const j = (body: object, status = 200, extra: Record<string, string> = {}) => NextResponse.json(body, { status, headers: { ...H, ...extra } });
 
 export async function POST(req: Request) {
@@ -18,16 +20,20 @@ export async function POST(req: Request) {
   try { pin = (await req.json())?.pin; } catch { return j({ ok: false, error: "bad_request" }, 400); }
   if (!validPinFormat(pin)) return j({ ok: false, error: "invalid" }, 400);
 
-  const ip = (req.headers.get("x-real-ip") || req.headers.get("x-forwarded-for") || "").split(",")[0].trim() || "unknown";
+  const ip = (req.headers.get("x-vercel-forwarded-for") || req.headers.get("x-real-ip") || req.headers.get("x-forwarded-for") || "").split(",")[0].trim() || "unknown";
   const ipKey = `caliberont:rl:ip:${ip}`;
   try {
-    // Count first (atomic), then verify, so parallel guesses cannot slip past the limit.
-    const [mine, all] = await Promise.all([hit(ipKey, IP_WINDOW), hit("caliberont:rl:global", GLOBAL_WINDOW)]);
-    if (mine > IP_MAX || all > GLOBAL_MAX) {
-      const wait = Math.max(30, await ttl(mine > IP_MAX ? ipKey : "caliberont:rl:global").catch(() => 900));
+    // Count this IP first (atomic) so parallel guesses cannot slip past the per-IP limit.
+    const mine = await hit(ipKey, IP_WINDOW);
+    const globalFails = Number((await peek(GLOBAL_KEY)) ?? 0);
+    if (mine > IP_MAX || globalFails >= GLOBAL_MAX) {
+      const wait = Math.max(30, await ttl(mine > IP_MAX ? ipKey : GLOBAL_KEY).catch(() => 900));
       return j({ ok: false, error: "rate_limited", retryAfter: wait }, 429, { "Retry-After": String(wait) });
     }
-    if (!pinMatches(pin, expected)) return j({ ok: false, error: "incorrect", remaining: Math.max(0, IP_MAX - mine) }, 401);
+    if (!pinMatches(pin, expected)) {
+      await hit(GLOBAL_KEY, GLOBAL_WINDOW);
+      return j({ ok: false, error: "incorrect", remaining: Math.max(0, IP_MAX - mine) }, 401);
+    }
     const { first, record } = await claimLaunch(); // SET NX: exactly one winner
     return j({ ok: true, first, launchedAt: record.launchedAt });
   } catch {

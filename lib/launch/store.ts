@@ -62,5 +62,6 @@ export async function hit(key: string, windowSec: number): Promise<number> {
   const [n] = await transaction([["INCR", key], ["EXPIRE", key, windowSec, "NX"]]);
   return Number(n);
 }
+export async function peek(key: string) { return command(["GET", key]); }
 export async function ttl(key: string): Promise<number> { return Number(await command(["TTL", key])); }
 export async function del(key: string) { await command(["DEL", key]); }

@@ -62,6 +62,7 @@ export async function hit(key: string, windowSec: number): Promise<number> {
   const [n] = await transaction([["INCR", key], ["EXPIRE", key, windowSec, "NX"]]);
   return Number(n);
 }
-export async function release(key: string) { await command(["DECR", key]); }
+/** Gives back a slot taken by hit() on the SAME key; never leaves a TTL-less key behind. */
+export async function release(key: string, windowSec: number) { await transaction([["DECR", key], ["EXPIRE", key, windowSec, "NX"]]); }
 export async function ttl(key: string): Promise<number> { return Number(await command(["TTL", key])); }
 export async function del(key: string) { await command(["DEL", key]); }

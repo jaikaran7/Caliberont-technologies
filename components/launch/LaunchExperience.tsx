@@ -173,12 +173,12 @@ export default function LaunchExperience({ target }: { target: string }) {
 
       {/* ---------- Coming soon ---------- */}
       {!seq && (
-        <main className={`relative z-10 mx-auto flex min-h-[100dvh] max-w-[1100px] flex-col items-center justify-center px-5 py-16 text-center transition-opacity duration-500 ${phase === "locked" ? "opacity-100" : "opacity-[0.12] pointer-events-none"}`} aria-hidden={phase !== "locked"}>
+        <main className={`relative z-10 mx-auto flex min-h-[100dvh] max-w-[1100px] flex-col items-center justify-center px-5 py-10 text-center transition-opacity duration-500 ${phase === "locked" ? "opacity-100" : "opacity-[0.12] pointer-events-none"}`} aria-hidden={phase !== "locked"}>
           <div className="lx-rise" style={{ animationDelay: "100ms" }}><Lockup /></div>
-          <p className="eyebrow lx-rise mt-10" style={{ animationDelay: "300ms" }}>Caliberont Technologies Private Limited <b>· Coming soon</b></p>
-          <h1 className="t-h1 lx-rise mt-6 max-w-[14ch] !text-[clamp(40px,8.4vw,96px)] !leading-[0.98]" style={{ animationDelay: "500ms" }}>The Beginning of Something <span className="text-accent">Extraordinary.</span></h1>
+          <p className="eyebrow lx-rise mt-[clamp(20px,4vh,40px)]" style={{ animationDelay: "300ms" }}>Caliberont Technologies Private Limited <b>· Coming soon</b></p>
+          <h1 className="t-h1 lx-rise mt-[clamp(14px,3vh,24px)] max-w-[14ch] !text-[clamp(36px,min(8.4vw,9vh),96px)] !leading-[0.98]" style={{ animationDelay: "500ms" }}>The Beginning of Something <span className="text-accent">Extraordinary.</span></h1>
 
-          <div className="lx-rise mt-14 w-full max-w-[640px]" style={{ animationDelay: "800ms" }} role="timer" aria-label="Countdown to launch">
+          <div className="lx-rise mt-[clamp(24px,5vh,56px)] w-full max-w-[640px]" style={{ animationDelay: "800ms" }} role="timer" aria-label="Countdown to launch">
             {ready ? (
               <div className="card mx-auto px-8 py-8">
                 <p className="eyebrow"><b>●</b> Ready to launch</p>
@@ -187,7 +187,7 @@ export default function LaunchExperience({ target }: { target: string }) {
             ) : (
               <div className="grid grid-cols-4 gap-2 sm:gap-4">
                 {([["Days", c.d], ["Hours", c.h], ["Minutes", c.m], ["Seconds", c.s]] as const).map(([l, v]) => (
-                  <div key={l} className="card px-1 py-4 sm:py-6">
+                  <div key={l} className="card px-1 py-4 sm:py-5">
                     <div className="text-[clamp(28px,7vw,56px)] font-black leading-none tabular-nums">{left == null ? "––" : pad(v)}</div>
                     <div className="eyebrow mt-3 !text-[10px] text-muted sm:!text-[12px]">{l}</div>
                   </div>
@@ -197,7 +197,7 @@ export default function LaunchExperience({ target }: { target: string }) {
             <p className="note mt-6 !text-[22px]">{ready ? "Awaiting authorisation." : "4 December 2026, midnight IST"}</p>
           </div>
 
-          <button onClick={openPin} className="lx-rise chip-btn mt-14 !h-10 !bg-transparent !px-6 !text-[#f1ece5] !shadow-none !border-[#f1ece5]/40 hover:!border-accent hover:!bg-accent hover:!text-[#080808]" style={{ animationDelay: "1100ms" }}>Initiate Launch</button>
+          <button onClick={openPin} className="lx-rise chip-btn mt-[clamp(24px,5vh,56px)] !h-10 !bg-transparent !px-6 !text-[#f1ece5] !shadow-none !border-[#f1ece5]/40 hover:!border-accent hover:!bg-accent hover:!text-[#080808]" style={{ animationDelay: "1100ms" }}>Initiate Launch</button>
         </main>
       )}
 

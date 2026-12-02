@@ -11,3 +11,6 @@ next-env.d.ts
 references/screenshots/
 .agents/skills/caliberont-frontend/references/screenshots/
 .chat-test
+.vercel
+.env*
+!.env.example

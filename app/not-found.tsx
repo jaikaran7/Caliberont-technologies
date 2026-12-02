@@ -1,10 +1,12 @@
 import Link from "next/link";
 import type { Metadata } from "next";
+import SiteChrome from "@/components/SiteChrome";
 
 export const metadata: Metadata = { title: "Page not found", description: "The page you are looking for does not exist.", robots: { index: false } };
 
 export default function NotFound() {
   return (
+    <SiteChrome>
     <section className="py-24 text-center lg:py-32">
       <div className="container">
         <p className="eyebrow">Error 404</p>
@@ -16,5 +18,6 @@ export default function NotFound() {
         </div>
       </div>
     </section>
+    </SiteChrome>
   );
 }

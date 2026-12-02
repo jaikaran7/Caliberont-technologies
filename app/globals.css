@@ -120,3 +120,31 @@ html.motion [data-hero] { opacity: 0; visibility: hidden; }
 .desk-in { animation: desk-in .35s cubic-bezier(.16,1,.3,1) both; }
 @keyframes desk-dot { 0%,80%,100% { transform: translateY(0); opacity: .35; } 40% { transform: translateY(-4px); opacity: 1; } }
 .desk-dot { display: inline-block; width: 8px; height: 8px; border-radius: 9999px; background: var(--ink); animation: desk-dot 1s ease-in-out infinite; }
+
+/* Launch hand-off: the initiating browser fades in from the launch black */
+html.reveal-in body::after { content: ""; position: fixed; inset: 0; z-index: 9999; background: #080808; pointer-events: none; animation: reveal-out 1.4s cubic-bezier(.4,0,.2,1) .15s forwards; }
+@keyframes reveal-out { to { opacity: 0; visibility: hidden; } }
+
+/* Launch experience (components/launch/LaunchExperience.tsx) */
+@keyframes lx-rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+.lx-rise { animation: lx-rise .9s cubic-bezier(.16,1,.3,1) both; }
+@keyframes lx-fade { from { opacity: 0; filter: blur(8px); } to { opacity: 1; filter: blur(0); } }
+.lx-fade { animation: lx-fade 1s cubic-bezier(.22,1,.36,1) both; }
+@keyframes lx-pop { from { opacity: 0; transform: scale(.96); } to { opacity: 1; transform: none; } }
+.lx-pop { animation: lx-pop .4s cubic-bezier(.16,1,.3,1) both; }
+@keyframes lx-ch { from { opacity: 0; transform: translateY(.3em); filter: blur(10px); } to { opacity: 1; transform: none; filter: blur(0); } }
+.lx-ch { display: inline-block; animation: lx-ch .8s cubic-bezier(.22,1,.36,1) both; }
+@keyframes lx-logo { 0% { opacity: 0; transform: scale(.9); filter: blur(14px); } 60% { opacity: 1; filter: blur(0); } 100% { opacity: 1; transform: scale(1); } }
+.lx-logo { animation: lx-logo 1.6s cubic-bezier(.22,1,.36,1) both; }
+@keyframes lx-bar { from { width: 0; } to { width: 100%; } }
+.lx-bar { animation: lx-bar 2s cubic-bezier(.4,0,.2,1) both; }
+@keyframes lx-scan { 0% { top: -2%; } 100% { top: 102%; } }
+.lx-scan { animation: lx-scan 9s linear infinite; }
+@keyframes lx-grid { to { background-position: 22px 22px; } }
+.lx-grid { animation: lx-grid 6s linear infinite; }
+@keyframes lx-sweep { from { transform: translateX(0); } to { transform: translateX(300px); } }
+.lx-sweep { animation: lx-sweep 1s ease-in-out infinite alternate; }
+@keyframes lx-cell { 0%,100% { opacity: 0; } 50% { opacity: 1; } }
+.lx-cell { animation: lx-cell .9s ease-in-out infinite; }
+@keyframes lx-shake { 20%,60% { transform: translateX(-8px); } 40%,80% { transform: translateX(8px); } }
+.lx-shake { animation: lx-shake .4s ease; }

@@ -148,3 +148,203 @@ html.reveal-in body::after { content: ""; position: fixed; inset: 0; z-index: 99
 .lx-cell { animation: lx-cell .9s ease-in-out infinite; }
 @keyframes lx-shake { 20%,60% { transform: translateX(-8px); } 40%,80% { transform: translateX(8px); } }
 .lx-shake { animation: lx-shake .4s ease; }
+
+/* ---------- Launch film (components/launch/Film.tsx) ---------- */
+.lx-film { position: fixed; inset: 0; z-index: 40; background: #080808; color: #f1ece5; overflow: hidden; transition: opacity var(--fade, 3s) ease; }
+.lx-film.lx-out { opacity: 0; }
+.lx-stage, .lx-grain, .lx-vig { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.lx-stage { z-index: 2; }
+.lx-grain { z-index: 8; opacity: .05; mix-blend-mode: overlay; }
+.lx-vig { z-index: 7; background: radial-gradient(ellipse at center, transparent 42%, rgba(0,0,0,.72) 100%); }
+.lx-controls { position: absolute; z-index: 30; top: 16px; right: 16px; display: flex; gap: 8px; }
+@media (min-width: 640px) { .lx-controls { top: 28px; right: 32px; } }
+
+/* enter / leave plumbing: every layer fades in on mount and out when it is told to leave */
+.lx-enter { animation-fill-mode: both; }
+.lx-photo.lx-enter, .lx-clip-layer.lx-enter, .lx-logowrap.lx-enter, .lx-team.lx-enter, .lx-gowrap.lx-enter, .lx-credit.lx-enter { animation: lxf-layer 1.1s ease both; }
+.lx-photo.lx-leave, .lx-clip-layer.lx-leave, .lx-logowrap.lx-leave, .lx-team.lx-leave, .lx-gowrap.lx-leave, .lx-credit.lx-leave { animation: lxf-layerout .8s ease both; }
+@keyframes lxf-layer { from { opacity: 0; } to { opacity: 1; } }
+@keyframes lxf-layerout { from { opacity: 1; } to { opacity: 0; } }
+
+/* text */
+.lx-center, .lx-caps, .lx-under, .lx-livecol { position: absolute; z-index: 5; display: grid; place-items: center; text-align: center; pointer-events: none; }
+.lx-center { inset: 0; padding: 24px 28px; }
+.lx-center > * { grid-area: 1 / 1; }
+.lx-t { margin: 0; text-shadow: 0 2px 30px rgba(0,0,0,.7); }
+.lx-t.lx-leave { animation: lxf-tout .7s ease both !important; }
+@keyframes lxf-tout { to { opacity: 0; filter: blur(6px); transform: translateY(-6px); } }
+.lx-lg { font-weight: 600; font-size: clamp(26px, 4.6vw, 54px); line-height: 1.16; letter-spacing: -.01em; max-width: 19ch; }
+.lx-lg2 { font-weight: 500; font-size: clamp(26px, 4.2vw, 50px); line-height: 1.16; letter-spacing: -.005em; color: rgba(241,236,229,.94); }
+.lx-xl { font-weight: 900; text-transform: uppercase; font-size: clamp(34px, 7.4vw, 96px); line-height: .98; max-width: 14ch; }
+.lx-xl2 { font-weight: 800; font-size: clamp(32px, 6vw, 76px); line-height: 1.04; letter-spacing: -.02em; max-width: 15ch; }
+.lx-md { font-weight: 500; font-size: clamp(19px, 2.5vw, 33px); line-height: 1.5; max-width: 30ch; color: rgba(241,236,229,.93); }
+.lx-cap { font-weight: 600; font-size: clamp(22px, 5.4vw, 40px); line-height: 1.18; max-width: 20ch; }
+.lx-script { font-family: var(--font-script), cursive; font-weight: 700; font-size: clamp(44px, 9.4vw, 112px); line-height: 1.05; max-width: 16ch; }
+.lx-mono { font-weight: 900; text-transform: uppercase; letter-spacing: .24em; font-size: clamp(14px, 2.4vw, 28px); }
+
+/* a different entrance for different moods (no two neighbouring lines move the same way) */
+.lx-w { display: inline-block; animation: lxf-w 1.1s cubic-bezier(.22,1,.36,1) both; }
+@keyframes lxf-w { from { opacity: 0; filter: blur(10px); transform: translateY(.3em); } to { opacity: 1; filter: blur(0); transform: none; } }
+.lx-fx-blur.lx-enter .lx-w { animation-name: lxf-wblur; animation-duration: 1.3s; }
+@keyframes lxf-wblur { from { opacity: 0; filter: blur(14px); transform: scale(1.08); } to { opacity: 1; filter: blur(0); transform: none; } }
+.lx-fx-fade.lx-enter { animation: lxf-fade 1.5s ease .2s both; }
+@keyframes lxf-fade { from { opacity: 0; } to { opacity: 1; } }
+.lx-fx-slide.lx-enter { animation: lxf-slide 1s cubic-bezier(.22,1,.36,1) both; }
+@keyframes lxf-slide { from { opacity: 0; transform: translateX(34px); } to { opacity: 1; transform: none; } }
+.lx-fx-pop.lx-enter { animation: lxf-pop .75s cubic-bezier(.2,1.5,.4,1) .15s both; }
+@keyframes lxf-pop { from { opacity: 0; transform: scale(.82); } to { opacity: 1; transform: none; } }
+.lx-fx-glow.lx-enter { animation: lxf-glow 1.9s cubic-bezier(.22,1,.36,1) .15s both; }
+@keyframes lxf-glow { 0% { opacity: 0; filter: blur(12px); letter-spacing: .08em; } 60% { filter: blur(0); } 100% { opacity: 1; letter-spacing: normal; text-shadow: 0 0 46px rgba(112,138,255,.38), 0 2px 30px rgba(0,0,0,.7); } }
+.lx-fx-tag.lx-enter { animation: lxf-tag 1.6s cubic-bezier(.22,1,.36,1) .2s both; }
+@keyframes lxf-tag { from { opacity: 0; letter-spacing: .6em; } to { opacity: 1; letter-spacing: .24em; } }
+.lx-fx-glitch.lx-leave, .lx-fx-reveal.lx-leave, .lx-fx-pop.lx-leave, .lx-fx-glow.lx-leave, .lx-fx-fade.lx-leave, .lx-fx-slide.lx-leave, .lx-fx-tag.lx-leave { animation: lxf-tout .7s ease both !important; }
+
+.lx-beats { display: grid; gap: clamp(8px, 1.6vh, 16px); justify-items: center; }
+.lx-beats .lx-t { animation: lxf-slide 1s cubic-bezier(.22,1,.36,1) both; }
+.lx-beats.lx-leave .lx-t { animation: lxf-tout .7s ease both !important; }
+
+/* Araku photograph */
+.lx-photo { position: absolute; inset: 0; z-index: 3; overflow: hidden; display: grid; place-items: center; }
+.lx-photo-bg { position: absolute; inset: -8%; background-size: cover; background-position: center; filter: blur(50px) brightness(.28) saturate(.8) sepia(.35); animation: lxf-parbg 14s linear both; }
+@keyframes lxf-parbg { from { transform: scale(1.12) translate3d(1.5%, 0, 0); } to { transform: scale(1.26) translate3d(-2.5%, 1.5%, 0); } }
+.lx-photo-frame { position: relative; z-index: 2; margin-top: -9vh; height: min(calc(84vw / var(--ar, 1)), 58vh); aspect-ratio: var(--ar, 1); border-radius: 10px; overflow: hidden; box-shadow: 0 30px 90px rgba(0,0,0,.7); outline: 1px solid rgba(241,236,229,.14); animation: lxf-reveal 2.4s cubic-bezier(.22,1,.36,1) both; }
+@keyframes lxf-reveal { from { clip-path: inset(0 0 100% 0); opacity: 0; transform: translateY(14px) scale(.985); } to { clip-path: inset(0); opacity: 1; transform: none; } }
+@media (min-width: 900px) { .lx-photo-frame { margin-top: -6vh; height: min(60vh, calc(46vw / var(--ar, 1))); }
+  .lx-photo-frame.lx-wide { height: min(60vh, calc(80vw / var(--ar, 1))); } }
+.lx-photo-img { width: 100%; height: 100%; object-fit: cover; display: block; filter: sepia(.2) contrast(1.04) saturate(.92); animation: lxf-kb 14s ease-out both; }
+@keyframes lxf-kb { from { transform: scale(1.0); } to { transform: scale(1.1) translate3d(-1%, -1%, 0); } }
+.lx-photo-warm { position: absolute; inset: 0; background: radial-gradient(ellipse at 30% 20%, rgba(255,214,160,.14), transparent 60%), linear-gradient(180deg, transparent 60%, rgba(30,12,0,.28)); mix-blend-mode: soft-light; }
+.lx-photo-sweep { position: absolute; inset: 0; background: linear-gradient(110deg, transparent 35%, rgba(255,236,210,.15) 50%, transparent 65%); transform: translateX(-120%); animation: lxf-sweep 3.6s ease-in-out 1.6s both; }
+@keyframes lxf-sweep { to { transform: translateX(120%); } }
+.lx-caps { left: 0; right: 0; bottom: clamp(18px, 6vh, 56px); padding: 0 22px; }
+.lx-caps > * { grid-area: 1 / 1; }
+
+/* hostel clip: authentic, with a light warm grade and a slow push-in */
+.lx-clip-layer { position: absolute; inset: 0; z-index: 3; display: grid; place-items: center; }
+.lx-clip-wrap { animation: lxf-clipzoom 10s ease-out both; }
+@keyframes lxf-clipzoom { from { transform: scale(.97); } to { transform: scale(1.03); } }
+.lx-clip { position: relative; container-type: size; width: min(94vw, 168vh); aspect-ratio: 1920 / 914; border-radius: 12px; overflow: hidden; background: #000; box-shadow: 0 30px 90px rgba(0,0,0,.7); outline: 1px solid rgba(241,236,229,.14); }
+/* The clip was recorded with the phone on its side: rotating it a quarter turn shows it upright, in landscape, filling the screen. Pixels are untouched. */
+.lx-clip video { position: absolute; top: 50%; left: 50%; width: 100cqh; height: 100cqw; transform: translate(-50%, -50%) rotate(-90deg); object-fit: cover; display: block; filter: sepia(.18) contrast(1.05) saturate(.9); }
+.lx-clip-tone { position: absolute; inset: 0; background: radial-gradient(ellipse at center, transparent 55%, rgba(0,0,0,.35)); }
+
+/* logo reveal (original Caliberont mark, stroke-drawn) */
+.lx-logowrap { position: absolute; inset: 0; z-index: 4; display: grid; place-items: center; pointer-events: none; }
+.lx-logo { position: relative; z-index: 2; display: inline-flex; align-items: center; gap: clamp(14px, 2vw, 22px); }
+.lx-logoglow { position: absolute; z-index: 1; width: min(70vw, 520px); aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle, rgba(112,138,255,.2), transparent 65%); animation: lxf-glowpulse 4s ease-in-out both; }
+@keyframes lxf-glowpulse { from { opacity: 0; transform: scale(.6); } 40% { opacity: 1; } to { opacity: .55; transform: scale(1.15); } }
+.lx-tile { display: grid; place-items: center; width: clamp(64px, 10vw, 96px); aspect-ratio: 1; border-radius: 26%; background: #0b0b0b; color: #f1ece5; box-shadow: 0 0 0 2px rgba(241,236,229,.25); }
+.lx-markg { width: 56%; height: auto; }
+.lx-mark { fill: #f1ece5; fill-opacity: 0; stroke: #f1ece5; stroke-width: .6; stroke-linejoin: round; stroke-dasharray: 1; stroke-dashoffset: 1; animation: lxf-draw 1.6s cubic-bezier(.4,0,.2,1) .2s both, lxf-fill .8s ease 1.3s both; }
+@keyframes lxf-draw { to { stroke-dashoffset: 0; } } @keyframes lxf-fill { to { fill-opacity: 1; } }
+.lx-word { font-weight: 600; font-size: clamp(40px, 8vw, 76px); line-height: 1; letter-spacing: -.01em; animation: lxf-word 1.1s cubic-bezier(.22,1,.36,1) 1.1s both; }
+@keyframes lxf-word { from { opacity: 0; transform: translateX(-16px); filter: blur(8px); } to { opacity: 1; transform: none; filter: blur(0); } }
+.lx-under { left: 0; right: 0; top: calc(50% + clamp(64px, 11vh, 100px)); }
+
+/* officially live */
+.lx-livecol { inset: 0; align-content: center; justify-items: center; gap: clamp(12px, 2.6vh, 26px); grid-auto-rows: min-content; padding: 24px; }
+.lx-flash { position: absolute; inset: 0; z-index: 6; background: #f1ece5; opacity: 0; pointer-events: none; animation: lxf-flash 1.4s ease-out both; }
+@keyframes lxf-flash { 0% { opacity: 0; } 6% { opacity: .3; } 100% { opacity: 0; } }
+
+/* team credits */
+.lx-team { position: absolute; inset: 0; z-index: 5; display: grid; align-content: center; justify-items: center; gap: clamp(18px, 3.6vh, 34px); padding: 24px 24px clamp(90px, 16vh, 150px); text-align: center; }
+.lx-team-title { margin: 0; font-weight: 900; letter-spacing: .3em; font-size: clamp(15px, 2.6vw, 28px); color: var(--accent); animation: lxf-tag 1.6s cubic-bezier(.22,1,.36,1) .1s both; }
+.lx-team ul { list-style: none; margin: 0; padding: 0; display: grid; gap: clamp(14px, 2.6vh, 24px); }
+.lx-team li { display: grid; gap: 8px; animation: lxf-slide 1s cubic-bezier(.22,1,.36,1) both; }
+.lx-team li b { line-height: 1.15; font-weight: 700; font-size: clamp(22px, 3.6vw, 40px); letter-spacing: -.01em; }
+.lx-team li span { font-weight: 500; font-size: clamp(12px, 1.5vw, 16px); letter-spacing: .08em; text-transform: uppercase; color: rgba(241,236,229,.6); }
+.lx-gowrap { position: absolute; z-index: 9; left: 0; right: 0; bottom: clamp(44px, 9vh, 90px); display: flex; flex-wrap: wrap; gap: 12px 16px; justify-content: center; padding: 0 16px; }
+.lx-replay { background: transparent !important; color: #f1ece5 !important; box-shadow: inset 0 0 0 2px rgba(241,236,229,.45) !important; }
+.lx-replay:hover { background: rgba(241,236,229,.12) !important; }
+.lx-credit { position: absolute; z-index: 9; left: 0; right: 0; bottom: 14px; margin: 0; padding: 0 16px; text-align: center; font-size: 11px; letter-spacing: .05em; color: rgba(241,236,229,.5); }
+.lx-tapsound { background: var(--accent) !important; color: #080808 !important; }
+
+@media (prefers-reduced-motion: reduce) {
+  /* calm, opacity-only film (the site-wide rule would otherwise flatten it) */
+  .lx-film .lx-t, .lx-film .lx-w, .lx-film .lx-beats .lx-t, .lx-film .lx-team li, .lx-film .lx-team-title { animation: lxf-layer .8s linear both !important; }
+  .lx-film .lx-t.lx-leave, .lx-film .lx-beats.lx-leave .lx-t { animation: lxf-layerout .5s linear both !important; }
+  .lx-film .lx-photo-img, .lx-film .lx-photo-bg, .lx-film .lx-photo-sweep, .lx-film .lx-clip-wrap, .lx-film .lx-flash, .lx-film .lx-logoglow { animation: none !important; }
+  .lx-film .lx-mark { stroke-dashoffset: 0; fill-opacity: 1; animation: none !important; }
+  .lx-film .lx-word { animation: none !important; }
+  .lx-film .lx-photo-frame { animation: lxf-layer .8s linear both !important; }
+}
+
+/* product screenshots are shown as they are (no warm film grade) */
+.lx-flat .lx-photo-img { filter: none; }
+.lx-flat .lx-photo-warm { display: none; }
+.lx-flat .lx-photo-frame { background: #fff; }
+.lx-caps .lx-md { max-width: 34ch; }
+
+/* coding chapter: a beginner's HTML + CSS session */
+.lx-codelayer { position: absolute; inset: 0; z-index: 3; display: grid; place-items: center; padding: 70px 16px clamp(120px, 24vh, 190px); }
+.lx-codewin { display: grid; gap: 14px; width: min(96vw, 1040px); }
+@media (min-width: 820px) { .lx-codewin { grid-template-columns: 1.15fr 1fr; align-items: stretch; } .lx-codelayer { padding-bottom: clamp(110px, 20vh, 170px); } }
+.lx-code-pane { background: #14161b; border-radius: 12px; overflow: hidden; box-shadow: 0 24px 70px rgba(0,0,0,.65); outline: 1px solid rgba(241,236,229,.12); display: flex; flex-direction: column; }
+.lx-code-bar { display: flex; align-items: center; gap: 7px; padding: 9px 12px; background: #1d2027; font-size: 12px; color: rgba(241,236,229,.55); }
+.lx-code-bar i { width: 10px; height: 10px; border-radius: 50%; background: #3a3f4b; }
+.lx-code-bar i:nth-child(1) { background: #ff5f57; } .lx-code-bar i:nth-child(2) { background: #febc2e; } .lx-code-bar i:nth-child(3) { background: #28c840; }
+.lx-code-bar span { margin-left: 10px; padding: 3px 10px; border-radius: 6px; } .lx-code-bar span.on { background: #14161b; color: #f1ece5; }
+.lx-code-bar .url { flex: 1; text-align: center; background: #14161b; margin-right: 38px; }
+.lx-code-src { margin: 0; padding: 12px 6px 14px; min-height: clamp(150px, 30vh, 330px); font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-size: clamp(11px, 1.55vw, 15px); line-height: 1.6; color: #d7dae0; text-align: left; overflow: hidden; }
+.lx-code-line { display: flex; white-space: pre; } .lx-code-line b { width: 2.6em; flex: none; text-align: right; padding-right: 1em; color: rgba(241,236,229,.28); font-weight: 400; }
+.c-tag { color: #708aff; } .c-str { color: #e6b86b; } .c-attr { color: #9ad0b0; }
+.lx-caret { display: inline-block; width: .55em; height: 1.1em; vertical-align: text-bottom; background: #f1ece5; margin-left: 1px; animation: lxf-blink 1s steps(1) infinite; }
+@keyframes lxf-blink { 50% { opacity: 0; } }
+.lx-pv { animation: lxf-layer .7s ease both; }
+.lx-pv-page { flex: 1; padding: 22px 18px; min-height: 120px; transition: background .5s ease, color .5s ease; text-align: left; }
+.lx-pv-page h1 { transition: color .5s ease, font-size .4s ease; line-height: 1.1; }
+
+/* tall portraits leave room for a long caption underneath */
+.lx-photo-frame.lx-tall { margin-top: -14vh; height: min(calc(84vw / var(--ar, 1)), 50vh); }
+@media (min-width: 900px) { .lx-photo-frame.lx-tall { margin-top: -14vh; height: min(50vh, calc(46vw / var(--ar, 1))); } }
+.lx-caps .lx-script { font-size: clamp(36px, 5.6vw, 76px); max-width: 24ch; }
+.lx-caps .lx-md { font-size: clamp(17px, 1.9vw, 28px); line-height: 1.45; }
+
+/* ---------- Chapter two: birthday bloom, the fake ending, the interruption ---------- */
+.lx-stage, .lx-grain, .lx-vig { transition: opacity .35s ease; }
+.lx-film.lx-dark { background: #000; }
+.lx-film.lx-dark .lx-stage, .lx-film.lx-dark .lx-grain, .lx-film.lx-dark .lx-vig { opacity: 0; }
+.lx-film.lx-dark .lx-controls { opacity: .1; }
+
+/* Birthday: a quick golden bloom + one soft shockwave, then the name arrives out of the light. ~3 seconds, no props. */
+.lx-warm { position: absolute; inset: 0; z-index: 1; display: grid; place-items: center; pointer-events: none; }
+.lx-warm-core { position: absolute; width: min(120vw, 1100px); aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle, rgba(255,205,140,.55), rgba(255,160,90,.16) 38%, transparent 66%); animation: lxf-bloom 3.2s cubic-bezier(.16,1,.3,1) both; }
+@keyframes lxf-bloom { 0% { opacity: 0; transform: scale(.2); } 28% { opacity: 1; } 100% { opacity: .5; transform: scale(1); } }
+.lx-warm-ring { position: absolute; width: 40vmin; aspect-ratio: 1; border-radius: 50%; border: 2px solid rgba(255,225,185,.7); animation: lxf-ring 1.6s cubic-bezier(.16,1,.3,1) .1s both; }
+@keyframes lxf-ring { from { opacity: .9; transform: scale(.2); } to { opacity: 0; transform: scale(3.2); } }
+.lx-fx-reveal.lx-enter .lx-w { animation: lxf-rev 1.5s cubic-bezier(.16,1,.3,1) both; }
+@keyframes lxf-rev { 0% { opacity: 0; filter: blur(18px); transform: scale(1.35); letter-spacing: .14em; } 55% { opacity: 1; filter: blur(0); } 100% { opacity: 1; filter: blur(0); transform: none; letter-spacing: 0; } }
+.lx-fx-reveal.lx-enter { animation: lxf-revglow 2.6s ease-out .2s both; }
+@keyframes lxf-revglow { 0% { text-shadow: 0 0 0 rgba(255,214,160,0); } 35% { text-shadow: 0 0 60px rgba(255,214,160,.85), 0 2px 30px rgba(0,0,0,.6); } 100% { text-shadow: 0 0 34px rgba(255,214,160,.35), 0 2px 30px rgba(0,0,0,.6); } }
+
+/* "WAIT.": a hard digital tear */
+.lx-fx-glitch.lx-enter { animation: lxf-gl .8s steps(1) both, lxf-rgb 1.9s ease-out both; }
+@keyframes lxf-gl { 0% { opacity: 0; transform: translate(0); } 6% { opacity: 1; transform: translate(-12px, 3px) skewX(10deg); } 14% { transform: translate(14px, -4px) skewX(-8deg); clip-path: inset(0 0 55% 0); } 22% { opacity: .25; transform: translate(-6px, 0); clip-path: none; } 30% { opacity: 1; transform: translate(9px, 4px) skewX(7deg); } 46% { transform: translate(-5px, -2px); } 62% { transform: translate(3px, 1px) skewX(-3deg); } 100% { opacity: 1; transform: none; } }
+@keyframes lxf-rgb { from { text-shadow: 7px 0 rgba(255,50,90,.9), -7px 0 rgba(50,210,255,.9); } to { text-shadow: 1px 0 rgba(255,50,90,.35), -1px 0 rgba(50,210,255,.35); } }
+
+/* Digital static during the interruption */
+.lx-static { position: absolute; inset: 0; z-index: 20; pointer-events: none; overflow: hidden; }
+.lx-static span { position: absolute; }
+.lx-static span:nth-child(1) { inset: 0; background: repeating-linear-gradient(0deg, rgba(255,255,255,.09) 0 1px, transparent 1px 3px); animation: lxf-jit .11s steps(2) infinite; }
+.lx-static span:nth-child(2) { left: -5%; right: -5%; height: 16%; background: linear-gradient(180deg, transparent, rgba(255,255,255,.4) 45%, rgba(112,138,255,.3) 55%, transparent); animation: lxf-roll .55s linear infinite; }
+.lx-static-low { opacity: .3; }
+.lx-static-high { opacity: 1; background: rgba(255,255,255,.05); animation: lxf-flick .08s steps(2) infinite; }
+@keyframes lxf-jit { 50% { transform: translateY(2px); } }
+@keyframes lxf-roll { from { top: -20%; } to { top: 110%; } }
+@keyframes lxf-flick { 50% { background: rgba(255,255,255,.12); transform: translateX(3px); } }
+.lx-impact { position: absolute; inset: 0; z-index: 21; background: #fff; pointer-events: none; animation: lxf-impact .55s ease-out both; }
+@keyframes lxf-impact { 0% { opacity: .85; } 100% { opacity: 0; } }
+
+.lx-fail { position: absolute; inset: 0; z-index: 40; display: grid; place-content: center; justify-items: center; gap: 14px; padding: 24px; text-align: center; background: rgba(0,0,0,.94); }
+.lx-fail p { margin: 0; font-size: clamp(20px, 4vw, 30px); font-weight: 600; }
+.lx-fail .lx-fail-sub { font-size: 15px; font-weight: 400; color: rgba(241,236,229,.6); margin-bottom: 10px; }
+@media (prefers-reduced-motion: reduce) {
+  .lx-film .lx-warm-core, .lx-film .lx-warm-ring, .lx-film .lx-static span, .lx-film .lx-static-high { animation: none !important; }
+  .lx-film .lx-fx-glitch.lx-enter, .lx-film .lx-fx-reveal.lx-enter { animation: lxf-layer .8s linear both !important; }
+  .lx-film .lx-impact { animation-duration: .2s; }
+}
+
+/* Work page cards: filtering remounts cards, so they fade in on their own instead of relying on the one-time scroll reveal */
+.pcard-in { animation: pcard-in .35s ease both; }
+@keyframes pcard-in { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .pcard-in { animation: none; } }

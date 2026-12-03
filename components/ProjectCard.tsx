@@ -15,9 +15,9 @@ export function Art({ kind, label }: { kind: "vedha" | "hrms"; label: string }) 
   );
 }
 
-export default function ProjectCard({ p }: { p: Project }) {
+export default function ProjectCard({ p, reveal = true }: { p: Project; reveal?: boolean }) {
   return (
-    <article className="reveal card lift relative flex h-full flex-col overflow-hidden" data-cat={p.tags.join("|")}>
+    <article className={`${reveal ? "reveal " : "pcard-in "}card lift relative flex h-full flex-col overflow-hidden`} data-cat={p.tags.join("|")}>
       <div className="relative aspect-[16/10] overflow-hidden border-b-2 border-line bg-sunken">
         {p.img ? (
           // eslint-disable-next-line @next/next/no-img-element

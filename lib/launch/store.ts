@@ -49,14 +49,36 @@ export async function readLaunch(): Promise<LaunchRecord | null> {
   try { const r = JSON.parse(String(raw)); return r && r.launched === true ? r : null; } catch { return null; }
 }
 
-/** Atomic: SET NX succeeds for exactly one caller, ever. */
-export async function claimLaunch(): Promise<{ first: boolean; record: LaunchRecord }> {
+export const sessionKey = (jti: string) => `caliberont:sess:${namespace()}:${jti}`;
+/** Record a one-time launch session (value = issue time in ms). Expires on its own. */
+export async function openSession(jti: string, ttlSec: number) { await command(["SET", sessionKey(jti), String(Date.now()), "EX", ttlSec, "NX"]); }
+
+// One atomic script: validates the one-time session, enforces the official time against REDIS's clock
+// (not ours, not the browser's), consumes the session and sets the launch record, all or nothing.
+const ACTIVATE = `
+local issued = redis.call('GET', KEYS[1])
+if not issued then return 'nosession' end
+local t = redis.call('TIME')
+local nowms = tonumber(t[1]) * 1000 + math.floor(tonumber(t[2]) / 1000)
+if tonumber(ARGV[2]) > 0 and nowms < tonumber(ARGV[2]) then return 'early' end
+if nowms - tonumber(issued) < tonumber(ARGV[3]) then return 'toosoon' end
+redis.call('DEL', KEYS[1])
+local ttl = tonumber(ARGV[4])
+local ok
+if ttl > 0 then ok = redis.call('SET', KEYS[2], ARGV[1], 'NX', 'EX', ttl) else ok = redis.call('SET', KEYS[2], ARGV[1], 'NX') end
+if ok then return 'first' end
+return 'already'
+`;
+export type Activation = "first" | "already" | "nosession" | "early" | "toosoon";
+/**
+ * Atomically consume the session and activate. `gateMs` is the earliest allowed activation (0 = none),
+ * `minAgeMs` the minimum session age, `ttlSec` > 0 makes the launch state self-expiring (rehearsal only).
+ */
+export async function activate(jti: string, o: { gateMs: number; minAgeMs: number; ttlSec: number }): Promise<Activation> {
   const record: LaunchRecord = { launched: true, launchedAt: new Date().toISOString() };
-  const r = await command(["SET", launchKey(), JSON.stringify(record), "NX"]);
-  if (r === "OK") return { first: true, record };
-  const existing = await readLaunch();
-  if (!existing) throw new Error("launch state inconsistent");
-  return { first: false, record: existing };
+  const r = await command(["EVAL", ACTIVATE, 2, sessionKey(jti), launchKey(), JSON.stringify(record), o.gateMs, o.minAgeMs, o.ttlSec]);
+  if (r === "first" || r === "already" || r === "nosession" || r === "early" || r === "toosoon") return r;
+  throw new Error("bad activation reply");
 }
 
 /** Fixed-window counter; INCR + EXPIRE NX in one transaction. Returns the new count. */

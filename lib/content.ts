@@ -29,8 +29,10 @@ export const projects: Project[] = [
     blurb: "A storefront for handmade cotton and marbled paper, with an admin to manage products, categories, orders, stock, quotations, and customer enquiries." },
   { slug: "imagine-walls", tags: ["Website","Admin system","Interior design"], title: "Imagine Walls", tag: "Interior design studio", status: "Live project", img: "/projects/imagine-walls.webp", alt: "Imagine Walls interior design website", href: "https://www.theimaginewalls.com/",
     blurb: "A portfolio site for a Hyderabad interior design studio, with an admin to manage interior projects, clients, quotations, and invoices." },
-  { slug: "arusu", tags: ["Website","Admin system","Garden care"], title: "Arusu Aus Garden Care", tag: "Service business site", status: "Live project", img: "/projects/arusu-garden.webp", alt: "Arusu Aus Garden Care website", href: "https://www.arusuausgardencare.com.au/",
-    blurb: "A commercial landscaping and garden care website for Geelong and Victoria, with an admin to manage the projects shown on the site." },
+  { slug: "vagdevi", tags: ["Website","Admin system","Dance school","App coming soon"], title: "Vagdevi Nrityakshetra", tag: "Dance school site + admin", status: "Live project", img: "/projects/vagdevi.webp", alt: "Vagdevi Nrityakshetra Bharatanatyam school website", href: "https://vagdevinrityakshetra.com/",
+    blurb: "A website for a Hyderabad Bharatanatyam school, with a protected admin dashboard for the website photos and the school's student data, payments, and collections. A mobile app is launching soon." },
+  { slug: "arusu", tags: ["Website","Admin system","Garden care"], title: "Arusu Aus Garden Care", tag: "Service business site + business admin", status: "Live project", img: "/projects/arusu-garden.webp", alt: "Arusu Aus Garden Care website", href: "https://www.arusuausgardencare.com.au/",
+    blurb: "A commercial landscaping and garden care website for Geelong and Victoria, with an admin to manage the projects shown on the site, build quotations, raise invoices, and track accounts." },
   { slug: "hrms", tags: ["ERP","HR management","In development"], title: "HRMS Portal", tag: "HR management", status: "In development", art: "hrms",
     blurb: "A human resource management portal we are building in-house. Still in development and not yet released." },
 ];

@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
-import LaunchExperience from "@/components/launch/LaunchExperience";
-import { OFFICIAL_LAUNCH_MS, environment, launchWindowOpen } from "@/lib/launch/config";
+import ComingSoon from "@/components/launch/ComingSoon";
+import { OFFICIAL_LAUNCH_MS } from "@/lib/launch/config";
 
 export const dynamic = "force-dynamic";
 export const metadata: Metadata = {
@@ -9,9 +9,7 @@ export const metadata: Metadata = {
   robots: { index: false, follow: false },
 };
 
-// Server time decides whether the PIN interface exists at all. Before the official launch time
-// (production only) it is not rendered and the API refuses requests.
+// Public Coming Soon page for caliberont.com while it is locked. Display only: no PIN, no launch controls.
 export default function LaunchPage() {
-  const now = Date.now();
-  return <LaunchExperience opensAt={OFFICIAL_LAUNCH_MS} serverNow={now} pinOpen={launchWindowOpen(now)} rehearsal={environment() !== "production"} />;
+  return <ComingSoon opensAt={OFFICIAL_LAUNCH_MS} serverNow={Date.now()} />;
 }

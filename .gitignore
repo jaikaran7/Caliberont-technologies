@@ -15,3 +15,4 @@ references/screenshots/
 .env*
 !.env.example
 .launch-test
+private-assets/

@@ -4,6 +4,14 @@
 export const OFFICIAL_LAUNCH_AT = "2026-12-03T18:30:00.000Z";
 export const OFFICIAL_LAUNCH_MS = Date.parse(OFFICIAL_LAUNCH_AT);
 
+/** Where visitors go once the site is live. */
+export const OFFICIAL_SITE = "https://caliberont.com";
+const OFFICIAL_HOSTS = new Set(["caliberont.com", "www.caliberont.com"]);
+export const isOfficialHost = (host: string) => OFFICIAL_HOSTS.has(host.toLowerCase().replace(/:\d+$/, ""));
+
+/** A launch session must have been open this long before it can activate (the film runs ~3 min), production only. */
+export const MIN_SESSION_AGE_MS = 120_000;
+
 export type Env = "production" | "preview" | "development" | "local";
 
 /**

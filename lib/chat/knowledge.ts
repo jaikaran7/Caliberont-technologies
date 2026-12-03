@@ -233,11 +233,11 @@ export const intents: Intent[] = [
   { id: "projects", question: "What projects have you completed?",
     phrases: ["completed projects", "past work", "your work", "case study", "what have you built", "your clients", "your portfolio", "previous projects", "show me your portfolio", "projects you have done", "projects done", "projects completed", "work samples", "who are your clients", "projects have you completed", "projects have you done", "projects have you built", "past projects", "your projects", "your past"],
     keywords: [["portfolio", 3], ["completed", 2], ["clients", 2], ["delivered", 2], ["experience", 1.5], ["references", 2]],
-    answers: ["We've completed 10+ projects. Selected work includes:\n• SchoolKit ERP (live product)\n• Vedhaprem Mandi (private client system, wholesale trading)\n• InTechRoot (careers platform)\n• AM Global Packaging (e-commerce + admin)\n• Imagine Walls (interior design studio site + admin)\n• Arusu Aus Garden Care (service business site)\n• HRMS Portal (in development)\n\nThe Work page has the details."],
+    answers: ["We've completed 10+ projects. Selected work includes:\n• SchoolKit ERP (live product)\n• Vedhaprem Mandi (private client system, wholesale trading)\n• InTechRoot (careers platform)\n• AM Global Packaging (e-commerce + admin)\n• Imagine Walls (interior design studio site + admin)\n• Vagdevi Nrityakshetra (dance school site + admin)\n• Arusu Aus Garden Care (service business site + admin)\n• HRMS Portal (in development)\n\nThe Work page has the details."],
     followUps: ["projects_status", "schoolkit", "erp_examples"], actions: ["work"] },
   { id: "projects_status", question: "Which of your projects are live?",
     phrases: ["which projects are live", "projects are live", "live projects", "live products", "in development", "what is live", "which are live", "still in development"],
-    answers: ["SchoolKit is a live product, and InTechRoot, AM Global Packaging, Imagine Walls and Arusu Aus Garden Care are live projects. Vedhaprem Mandi is a private client system, and the HRMS Portal is still in development."], followUps: ["projects", "hrms"], actions: ["work"] },
+    answers: ["SchoolKit is a live product, and InTechRoot, AM Global Packaging, Imagine Walls, Vagdevi Nrityakshetra and Arusu Aus Garden Care are live projects. Vedhaprem Mandi is a private client system, and the HRMS Portal is still in development."], followUps: ["projects", "hrms"], actions: ["work"] },
   { id: "vedha", entity: "vedha", question: "What is Vedhaprem Mandi?",
     phrases: ["vedhaprem mandi", "wholesale trading", "mandi software", "onion trading"], keywords: [["vedhaprem", 4], ["mandi", 4], ["onion", 3]],
     answers: ["Vedhaprem Mandi is a private client system for wholesale onion trading and floor management, covering lot management, inventory and daily mandi operations. It isn't publicly hosted, so there's no public link."], followUps: ["erp", "projects"] },
@@ -255,7 +255,7 @@ export const intents: Intent[] = [
     answers: ["Imagine Walls is a portfolio site for a Hyderabad interior design studio, with an admin to manage projects, clients, quotations and invoices. It's a live project on our Work page."], followUps: ["arusu", "projects"], actions: ["work"] },
   { id: "arusu", entity: "arusu", question: "What is Arusu Aus Garden Care?",
     phrases: ["garden care", "arusu aus"], keywords: [["arusu", 5], ["garden", 3], ["landscaping", 3]],
-    answers: ["Arusu Aus Garden Care is a commercial landscaping and garden care website for Geelong and Victoria, with an admin to manage the projects shown on the site. It's a live project on our Work page."], followUps: ["imaginewalls", "projects"], actions: ["work"] },
+    answers: ["Arusu Aus Garden Care is a commercial landscaping and garden care website for Geelong and Victoria, with an admin to manage the projects shown on the site, build quotations, raise invoices and track accounts. It's a live project on our Work page."], followUps: ["imaginewalls", "projects"], actions: ["work"] },
 
   /* ---------------------------- pricing ---------------------------- */
   { id: "price", type: "pricing", question: STARTERS[2],

@@ -11,6 +11,7 @@ import { activate, del, launchKey, openSession, readLaunch, sessionKey, command 
 
   // ---- hosts ----
   assert.ok(isOfficialHost("caliberont.com") && isOfficialHost("WWW.caliberont.com") && isOfficialHost("caliberont.com:443"));
+  assert.ok(isOfficialHost("caliberont.com.") && isOfficialHost("caliberont.com.:443") && isOfficialHost(" Caliberont.COM "));
   assert.ok(!isOfficialHost("chapter-04.vercel.app") && !isOfficialHost("caliberont.com.evil.app") && !isOfficialHost("evilcaliberont.com"));
 
   // ---- official time ----
